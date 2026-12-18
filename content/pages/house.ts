@@ -4,12 +4,12 @@ const AT = '/images/atelier';
 
 export const workshops = typoDeep({
   intro: {
-    title: 'L’atelier & la fabrication.',
-    text: 'Deux ateliers, une boutique, et une seconde boutique en face : quatre adresses, toutes à Foix. Les couteaux y sont montés ; les pièces de prestige y sont entièrement façonnées.',
+    title: 'L’atelier.',
+    text: 'Un atelier historique au cœur de Foix, un second au sud de la ville, à Peysales, et la boutique sur la rue : quatre adresses, toutes à Foix.',
   },
   fabrication: {
-    title: 'Les étapes d’une pièce de prestige.',
-    text: 'Les pièces de prestige et les pièces sur mesure sont entièrement fabriquées à l’atelier, par enlèvement de matière. Voici, dans l’ordre, ce que demande l’une d’elles.',
+    title: 'Les étapes d’un couteau façonné à l’atelier.',
+    text: 'Les pièces façonnées et les pièces sur mesure sont entièrement fabriquées à l’atelier, par enlèvement de matière. Voici, dans l’ordre, ce que demande l’une d’elles.',
     phases: [
       { title: 'L’acier', steps: ['Découpe grossière de la lame, du ressort et des platines', 'Détourage précis des pièces d’acier', 'Perçage de la lame, du ressort et des platines'] },
       { title: 'Le manche', steps: ['Découpe des plaquettes : bois, corne ou matière synthétique', 'Perçage des plaquettes'] },
@@ -25,16 +25,6 @@ export const workshops = typoDeep({
   },
   chapters: [
     {
-      id: 'le-15',
-      label: 'Le 15',
-      title: 'La boutique.',
-      text: 'Au 15 rue des Marchands, une vieille échoppe qui a traversé les siècles. On y trouve nos couteaux, des couteaux français et internationaux, des objets régionaux : pierres à aiguiser ariégeoises, peignes en corne de façon locale.',
-      photos: [
-        { src: '/images/boutique/boutique-15-angle.jpg', alt: 'La boutique à l’angle de la rue des Marchands', caption: 'La boutique, 15 rue des Marchands.' },
-        { src: '/images/boutique/boutique-15-interieur.jpg', alt: 'L’intérieur de la boutique', caption: 'Les vitrines de la boutique.' },
-      ],
-    },
-    {
       id: 'le-17',
       label: 'Le 17',
       title: 'L’atelier historique.',
@@ -48,12 +38,22 @@ export const workshops = typoDeep({
       id: 'peysales',
       label: 'Peysales',
       title: 'Savignac 2.0.',
-      text: 'Au sud de Foix, le nouvel atelier. On y monte, on y débite, on y façonne les manches et l’acier : combiné à bois, calibreuse, CNC, scies à ruban bois et acier, défonceuses, lapidaire, backstands modulables, tourets de polissage. C’est ici que naissent les prototypes, les pièces personnalisées et les couteaux de prestige.',
+      text: 'Au sud de Foix, le nouvel atelier. On y monte, on y débite, on y façonne les manches et l’acier : combiné à bois, calibreuse, CNC, scies à ruban bois et acier, défonceuses, lapidaire, backstands modulables, tourets de polissage. C’est ici que naissent les prototypes et les pièces personnalisées.',
       photos: [
         { src: `${AT}/peysales-atelier.jpg`, alt: 'L’espace de montage de l’atelier de Peysales', caption: 'L’espace de montage.' },
         { src: `${AT}/peysales-acier.jpg`, alt: 'La pièce d’acier de l’atelier de Peysales', caption: 'La pièce d’acier : backstands et touret de polissage.' },
         { src: `${AT}/peysales-bois.jpg`, alt: 'La pièce des manches de l’atelier de Peysales', caption: 'La pièce des manches.' },
         { src: `${AT}/peysales-showroom.jpg`, alt: 'La salle d’exposition de Peysales', caption: 'La salle d’exposition.' },
+      ],
+    },
+    {
+      id: 'le-15',
+      label: 'Le 15',
+      title: 'La boutique.',
+      text: 'Au 15 rue des Marchands, une vieille échoppe qui a traversé les siècles. On y trouve nos couteaux, des couteaux français et internationaux, des objets régionaux : pierres à aiguiser ariégeoises, peignes en corne de façon locale.',
+      photos: [
+        { src: '/images/boutique/boutique-15-angle.jpg', alt: 'La boutique à l’angle de la rue des Marchands', caption: 'La boutique, 15 rue des Marchands.' },
+        { src: '/images/boutique/boutique-15-interieur.jpg', alt: 'L’intérieur de la boutique', caption: 'Les vitrines de la boutique.' },
       ],
     },
     {
@@ -67,7 +67,7 @@ export const workshops = typoDeep({
   gestures: [
     { src: `${AT}/atelier-3.jpg`, alt: 'Une coutelière monte un couteau à l’établi', caption: 'Le montage à l’établi.' },
     { src: `${AT}/atelier-2.jpg`, alt: 'Des mains façonnent un manche au backstand', caption: 'Le façonnage d’un manche au backstand.' },
-    { src: `${AT}/atelier-1.jpg`, alt: 'Un coutelier ajuste une pièce', caption: 'L’ajustage.' },
+    { src: `${AT}/atelier-1.jpg`, alt: 'Un coutelier découpe un manche dans une pièce de bois', caption: 'La découpe des manches dans une pièce de bois.' },
     { src: `${AT}/atelier-4.jpg`, alt: 'Une lame polie sur la meule', caption: 'Le polissage sur la meule.' },
     { src: `${AT}/atelier-5.jpg`, alt: 'Lames et manches posés avant montage', caption: 'Lames et manches avant montage.' },
   ],
@@ -76,7 +76,7 @@ export const workshops = typoDeep({
 export const localProduction = typoDeep({
   title: 'Ce que nous ne faisons pas nous-mêmes, nous le faisons près d’ici.',
   text: [
-    'Les bois sont ariégeois, séchés sur place, imprégnés d’huile de lin. Les modèles prestige et custom sont entièrement façonnés à l’atelier ; les couteaux de série y sont montés, et la Maison veut y ramener toujours plus d’étapes.',
+    'Les bois sont ariégeois, séchés sur place, imprégnés d’huile de lin. Les pièces façonnées et sur mesure le sont entièrement à l’atelier ; les couteaux de série y sont montés, et la Maison veut y ramener toujours plus d’étapes.',
     'Les anciennes machines de l’atelier sont exposées au Musée des Forges de Pyrène, à Montgailhard.',
   ],
   partners: [

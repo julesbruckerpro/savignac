@@ -70,25 +70,13 @@ const IN_COLLECTION: Record<string, (l: Listing) => boolean> = {
   friction: (l) => l.category === 'poche' && (l.facets.mecanisme.includes('friction') || l.facets.mecanisme.includes('piemontais')),
   systeme: (l) => l.category === 'poche' && l.facets.mecanisme.includes('cran-plat'),
   table: (l) => l.category === 'table',
-  'table-cuisine': (l) => l.category === 'table' || l.category === 'cuisine',
   cuisine: (l) => l.category === 'cuisine',
   fixes: (l) => l.category === 'fixes',
   accessoires: (l) => l.category === 'accessoires',
 };
 
-export interface PrestigePiece {
-  id: string;
-  product: Pick<Product, 'handle' | 'name' | 'template'>;
-  title: string;
-  mechanism?: string;
-  variants: Variant[];
-  mancheLabels: Record<string, string>;
-  href: string;
-}
-
 export const commerce: CommerceAdapter & {
   getListingsById(ids: string[], locale: string): Promise<Listing[]>;
-  getPrestigePieces(locale: string): Promise<PrestigePiece[]>;
   getCollections(): typeof collections;
 } = {
   async getProduct(handle) {
@@ -111,30 +99,6 @@ export const commerce: CommerceAdapter & {
     const ls = filter ? listings.filter(filter) : [];
     const handles = new Set(ls.map((l) => l.productHandle));
     return { collection: c, title: c.title, products: products.filter((p) => handles.has(p.handle)), listings: ls };
-  },
-  /** Prestige = variantes étiquetées « prestige » : une seule source de données, deux affichages. */
-  async getPrestigePieces() {
-    const order = ['48', '51', '52', '105', '110', '124', '132', '194', '195'];
-    const pieces: PrestigePiece[] = [];
-    for (const p of products) {
-      const byLegacy = new Map<string, Variant[]>();
-      for (const v of p.variants) if (v.tags?.includes('prestige') && v.legacyId) byLegacy.set(v.legacyId, [...(byLegacy.get(v.legacyId) ?? []), v]);
-      for (const [id, unsorted] of byLegacy) {
-        // la finition réellement photographiée d'abord
-        const variants = [...unsorted].sort((a, b) => Number(b.images.exact !== false) - Number(a.images.exact !== false));
-        const manche = p.options.find((o) => o.id === 'manche');
-        pieces.push({
-          id,
-          product: { handle: p.handle, name: p.name, template: p.template },
-          title: variants[0].title,
-          mechanism: variants[0].options.mecanisme,
-          variants,
-          mancheLabels: Object.fromEntries((manche?.values ?? []).map((v) => [v.id, v.label])),
-          href: productHref(p, variants[0].options),
-        });
-      }
-    }
-    return pieces.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   },
   getCollections() {
     return collections.map((c) => typoDeep(c));

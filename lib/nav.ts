@@ -38,6 +38,7 @@ export function buildNav(listings: Listing[], products: Product[], t: T): NavIte
     return { label: label ?? p.name, href: `/produit/${p.handle}`, price: min === max ? formatPriceShort(min) : from(min) };
   };
 
+  const cp = (id: string, label: string): NavLink => ({ ...model(id), label });
   return [
     {
       id: 'poche',
@@ -45,14 +46,13 @@ export function buildNav(listings: Listing[], products: Product[], t: T): NavIte
       href: '/couteaux/poche',
       columns: [
         { title: t('friction'), links: ['le-montagnol', 'l-ariegeois', 'le-grat', 'le-cathare', 'le-roques', 'le-phasme'].map(model) },
-        { title: t('systeme'), links: ['l-ariegeois-cran-plat', 'le-roques-cran-plat', 'le-capi'].map(model) },
+        { title: t('systeme'), links: [cp('l-ariegeois-cran-plat', 'L’Ariégeois CP'), cp('le-roques-cran-plat', 'Le Roques CP'), cp('le-capi', 'Le Capi CP')] },
         {
-          title: 'Aussi',
+          title: 'Accessoires',
           links: [
-            { label: 'Lames fixes', href: '/couteaux/fixes', price: from(19900) },
-            { label: 'Accessoires', href: '/couteaux/accessoires', price: from(400) },
-            { label: 'Gravure sur lame', href: '/produit/gravure-personnalisee-sur-lame', price: formatPriceShort(1200) },
-            { label: 'Idées cadeaux', href: '/idees-cadeaux' },
+            { label: 'Étuis & fourreaux', href: '/couteaux/accessoires#etuis', price: from(1000) },
+            { label: 'Pierres à aiguiser', href: '/couteaux/accessoires#pierres', price: from(600) },
+            prod('prestation-atelier', 'Prestation atelier'),
           ],
         },
       ],
@@ -61,12 +61,12 @@ export function buildNav(listings: Listing[], products: Product[], t: T): NavIte
         alt: 'L’Ariégeois cran plat, manche en ébène royal, lame inox, vue de trois-quarts',
         label: t('compose'),
         href: '/modele/l-ariegeois?mecanisme=cran-plat',
-        caption: 'L’Ariégeois cran plat, ébène royal',
+        caption: 'L’Ariégeois CP, ébène royal',
       },
     },
     {
       id: 'table',
-      label: t('tableShort'),
+      label: t('tables'),
       href: '/couteaux/table',
       columns: [
         { title: 'Les modèles', links: [model('l-ariegeois-de-table'), model('le-grat-de-table'), model('le-roques-de-table'), prod('le-calla')] },
@@ -75,14 +75,20 @@ export function buildNav(listings: Listing[], products: Product[], t: T): NavIte
     },
     {
       id: 'cuisine',
-      label: t('cuisine'),
+      label: t('cuisines'),
       href: '/couteaux/cuisine',
       columns: [
-        { links: [prod('grat-office', 'Office'), prod('grat-cuisine', 'Chef'), prod('couteau-a-fromage', 'Fromage'), prod('coffret-chef-office-grat', 'Coffret Chef + Office')] },
-        { title: 'Entretenir', links: [{ label: 'Pierres à aiguiser', href: '/couteaux/accessoires#pierres', price: from(600) }, { label: 'Conseils et entretien', href: '/conseils-entretien' }] },
+        { title: 'Les modèles', links: [prod('grat-cuisine', 'Le Chef'), prod('grat-office', 'L’Office'), prod('couteau-a-fromage', 'Le couteau à fromage'), prod('coffret-chef-office-grat', 'Coffret Chef + Office')] },
+        { title: 'Entretenir', links: [{ label: 'Pierres à aiguiser', href: '/couteaux/accessoires#pierres', price: from(600) }, { label: 'Aciers & entretien', href: '/guide-des-aciers' }] },
       ],
     },
-    { id: 'prestige', label: t('prestiges'), href: '/couteaux/prestige' },
+    {
+      id: 'fixes',
+      label: t('fixes'),
+      href: '/couteaux/fixes',
+      columns: [{ title: 'Fixes', links: [prod('le-charognard'), prod('le-bosc')] }],
+    },
+    { id: 'cadeaux', label: t('cadeaux'), href: '/idees-cadeaux' },
     {
       id: 'maison',
       label: t('about'),
@@ -92,28 +98,24 @@ export function buildNav(listings: Listing[], products: Product[], t: T): NavIte
         {
           title: 'Notre histoire',
           links: [
-            { label: 'Histoire & archives', href: '/la-maison/histoire' },
-            { label: 'L’atelier & la fabrication', href: '/la-maison/les-ateliers' },
-            { label: 'Une production locale', href: '/la-maison/une-production-locale' },
-            { label: 'Le film', href: '/la-maison#film' },
+            { label: 'Histoire', href: '/la-maison/histoire' },
+            { label: 'L’atelier', href: '/la-maison/latelier' },
+            { label: 'La fabrication', href: '/la-maison/la-fabrication' },
           ],
         },
         {
           title: 'Nos couteaux',
           links: [
-            { label: 'Notre gamme', href: '/la-maison/notre-gamme' },
+            { label: 'Gamme & brevets', href: '/la-maison/notre-gamme' },
             { label: 'Friction ou système', href: '/friction-ou-systeme' },
-            { label: 'Guide des aciers', href: '/guide-des-aciers' },
-            { label: 'Les brevets', href: '/la-maison/brevets' },
+            { label: 'Aciers & entretien', href: '/guide-des-aciers' },
           ],
         },
         {
           title: 'Nous trouver',
           links: [
-            { label: 'Nos revendeurs', href: '/revendeurs' },
-            { label: 'Ils nous font confiance', href: '/la-maison/ils-nous-font-confiance' },
+            { label: 'Revendeurs', href: '/revendeurs' },
             { label: 'Presse', href: '/presse' },
-            { label: 'Visite virtuelle', href: '/la-maison/visite-virtuelle' },
             { label: 'Contact', href: '/contact' },
           ],
         },

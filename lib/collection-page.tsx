@@ -1,10 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 import { PageIntro } from '@/components/editorial/PageIntro';
-import { Commitments } from '@/components/layout/Commitments';
 import { FilteredGrid } from '@/components/product/FilteredGrid';
 import { ProductCard, ProductGrid } from '@/components/product/ProductCard';
 import { Breadcrumb, type Crumb } from '@/components/ui/Breadcrumb';
+import { CaseFinder } from '@/components/product/CaseFinder';
+import { NextSection } from '@/components/layout/NextSection';
 import { accessoryGroups } from '@/content/collections';
+import { Link } from '@/i18n/navigation';
+import { getCaseModels } from '@/lib/case-models';
 import { commerce } from '@/lib/commerce';
 import { rich } from '@/lib/typo';
 
@@ -16,6 +19,7 @@ export async function CollectionPage({ handle, locale, crumbs }: { handle: strin
   const { collection, listings, products } = data;
   const isKnives = !['accessoires'].includes(handle);
   const finishes = listings.reduce((n, l) => n + l.variantCount, 0);
+  const caseModels = handle === 'accessoires' || handle === 'poche' ? await getCaseModels(locale) : [];
   const aside = isKnives ? `${t('models', { count: listings.length })} · ${t('finishes', { count: finishes })}` : t('products', { count: listings.length });
 
   return (
@@ -30,6 +34,11 @@ export async function CollectionPage({ handle, locale, crumbs }: { handle: strin
             return (
               <div key={g.id} id={g.id} className="scroll-mt-28 border-t border-rule-strong pb-16 pt-6">
                 <h2 className="label">{g.title}</h2>
+                {g.id === 'etuis' && caseModels.length ? (
+                  <div className="pt-8">
+                    <CaseFinder models={caseModels} />
+                  </div>
+                ) : null}
                 <ProductGrid className="pt-10">
                   {items.map((l, i) => (
                     <ProductCard key={l.id} listing={l} index={i} headingLevel="h3" />
@@ -40,7 +49,7 @@ export async function CollectionPage({ handle, locale, crumbs }: { handle: strin
           })
         ) : (
           <FilteredGrid
-            facets={handle === 'poche' || handle === 'tous' ? ['mecanisme', 'manche', 'acier', 'prix'] : handle === 'friction' || handle === 'systeme' ? ['manche', 'acier', 'prix'] : handle === 'table-cuisine' ? ['manche', 'prix'] : ['manche', 'prix']}
+            facets={handle === 'poche' || handle === 'tous' ? ['mecanisme', 'manche', 'acier', 'prix'] : handle === 'friction' || handle === 'systeme' ? ['manche', 'acier', 'prix'] : ['manche', 'prix']}
             items={listings.map((l, i) => ({
               id: l.id,
               price: l.fromPrice,
@@ -63,7 +72,25 @@ export async function CollectionPage({ handle, locale, crumbs }: { handle: strin
           </div>
         </section>
       ) : null}
-      <Commitments className="section-bottom" />
+      {handle === 'poche' && caseModels.length ? (
+        <section className="wrap section-bottom" aria-labelledby="accessoires-pliants">
+          <div className="flex items-end justify-between gap-6 border-t border-rule-strong pt-10">
+            <div>
+              <p className="label text-mute">Accessoires</p>
+              <h2 id="accessoires-pliants" className="title is-46 mt-4">
+                L’étui de votre couteau.
+              </h2>
+            </div>
+            <Link href="/couteaux/accessoires" className="label mb-2 hidden min-h-11 items-center sm:flex">
+              <span className="lu is-on">Tous les accessoires</span>
+            </Link>
+          </div>
+          <div className="pt-10">
+            <CaseFinder models={caseModels} />
+          </div>
+        </section>
+      ) : null}
+      <NextSection current={`/couteaux/${handle}`} />
     </>
   );
 }

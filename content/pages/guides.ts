@@ -1,22 +1,20 @@
 import { typoDeep } from '@/lib/typo';
 
 export const steels = typoDeep({
-  title: 'Guide des aciers.',
+  title: 'Aciers & entretien.',
   intro: 'Le choix d’un acier, c’est le choix d’une relation : l’inox se laisse oublier, le carbone demande un geste, le damas se regarde.',
   text: 'Les aciers sont choisis pour leur qualité et leur accessibilité. Nous réalisons la mise en forme et le traitement thermique de nos lames, pour une géométrie et une tenue de coupe optimales.',
   rows: [
-    { steel: 'XC75 ou DHN7', origin: 'Aciérie de Bonpertuis', family: 'Carbone (oxydable)', hrc: '59 ± 1', who: 'Pour qui accepte un geste d’entretien : l’essuyer, l’huiler. Il s’affûte volontiers sur pierre naturelle.' },
-    { steel: 'D2', origin: 'Allemagne', family: 'Semi-inoxydable', hrc: '61 ± 1', who: 'Entre le carbone et l’inox.' },
+    { steel: 'XC75', origin: 'Aciérie de Bonpertuis', family: 'Carbone (oxydable)', hrc: '59 ± 1', who: 'Pour qui accepte un geste d’entretien : l’essuyer, l’huiler. Il s’affûte volontiers sur pierre naturelle.' },
     { steel: '14C28', origin: 'Sandvik', family: 'Inoxydable', hrc: '59 ± 1', who: 'L’acier de nos pliants et de nos couteaux de table : il ne craint pas l’humidité et se laisse oublier.' },
     { steel: 'N690', origin: 'Böhler', family: 'Inoxydable', hrc: '61 ± 1', who: 'Un inoxydable plus dur.' },
-    { steel: 'RWL34', origin: 'Damasteel', family: 'Inoxydable fritté', hrc: '60 ± 1', who: 'Un acier issu de la métallurgie des poudres, pour les pièces d’exception.' },
-    { steel: 'Damasteel RWL34 + PMC27', origin: 'Damasteel', family: 'Damas inoxydable', hrc: '60 ± 1', who: 'Le damas de nos pièces de prestige : il se regarde autant qu’il coupe.' },
-    { steel: 'Suminagashi SGPS / SG2', origin: 'Takefu', family: 'Feuilleté', hrc: '61 ± 1', who: 'Un acier feuilleté japonais.' },
+    { steel: 'RWL34', origin: 'Damasteel', family: 'Inoxydable fritté', hrc: '60 ± 1', who: 'Un acier issu de la métallurgie des poudres, très fin, pour nos lames les plus exigeantes.' },
+    { steel: 'Damasteel', origin: 'Damasteel', family: 'Damas inoxydable (RWL34 + PMC27)', hrc: '60 ± 1', who: 'Le damas de nos lames : il se regarde autant qu’il coupe.' },
   ],
 });
 
 export const care = typoDeep({
-  title: 'Conseils et entretien.',
+  title: 'Entretenir son couteau.',
   intro: 'Un couteau ne se lave pas, il s’essuie. Quelques gestes simples, de temps à autre, et il vous suivra longtemps.',
   items: [
     { title: 'La lame', text: ['Nettoyez-la avec un chiffon humide plutôt que sous l’eau courante. Jamais de lave-vaisselle. Séchez-la bien.', 'Les lames en acier carbone s’oxydent si elles ne sont pas essuyées : huilez-les régulièrement.'] },
@@ -36,7 +34,7 @@ export const shipping = typoDeep({
   items: [
     { title: 'Transporteur', text: ['France métropolitaine : Colissimo suivi expert, remis contre signature.', 'Étranger : Colissimo Suivi International, en mode prioritaire. Les colis sont suivis de bout en bout.'] },
     { title: 'Frais de port', text: ['France métropolitaine : 9 €, offerts dès 100 € d’achat.', 'Hors France métropolitaine : forfait selon le poids et la destination (barème de La Poste), affiché à la commande.'] },
-    { title: 'Délais', text: ['Délais indicatifs, après validation du paiement. France : de 6 à 10 jours ouvrés, généralement environ 48 h. Étranger : de 4 à 20 jours ouvrés.', 'Au-delà de deux semaines, nous vous prévenons. Les livraisons ont lieu du lundi au vendredi, de 8 h à 18 h 30.'] },
+    { title: 'Délais', text: ['Couteaux à friction : expédiés sous 48 h. Autres couteaux : fabriqués et expédiés sous une semaine. Délais comptés en jours ouvrés après validation du paiement ; comptez ensuite 2 à 3 jours pour la livraison en France, de 4 à 20 jours à l’étranger.', 'Au-delà de deux semaines, nous vous prévenons. Les livraisons ont lieu du lundi au vendredi, de 8 h à 18 h 30.'] },
     { title: 'À la réception', text: ['Contrôlez le colis et signalez tout dommage sur le bon de livraison, sous deux jours ouvrés.'] },
     { title: 'Retours', text: ['Nos produits bénéficient des garanties habituelles des fabricants et sont contrôlés avant expédition. En cas de défaut, vous disposez de sept jours pour renvoyer l’article en vue d’un échange.', 'Sont exclus les articles démontés et les dommages dus à l’oxydation.', 'Adresse de retour : Coutellerie Savignac, 15 rue des Marchands, 09000 Foix.'] },
   ],

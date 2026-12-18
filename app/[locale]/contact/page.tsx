@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { PageIntro } from '@/components/editorial/PageIntro';
 import { ContactForm } from '@/components/layout/ContactForm';
+import { NextSection } from '@/components/layout/NextSection';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Placeholder } from '@/components/ui/Placeholder';
 import { site } from '@/lib/site';
@@ -13,7 +14,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   return (
     <>
-      <Breadcrumb items={[{ label: 'Contact' }]} />
+      <Breadcrumb items={[{ label: 'À propos', href: '/la-maison' }, { label: 'Contact' }]} />
       <PageIntro title="Nous écrire." text="Une question sur un couteau, une pièce sur mesure, une lame à affûter : la réponse vient de Foix." />
       <section className="wrap section-bottom">
         <div className="grid grid-cols-1 gap-x-8 gap-y-14 border-t border-rule-strong pt-10 lg:grid-cols-12">
@@ -54,6 +55,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </section>
+      <NextSection current="/contact" />
     </>
   );
 }

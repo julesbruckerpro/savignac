@@ -4,7 +4,6 @@
  * Implémentera CommerceAdapter au-dessus de l'API Storefront de Shopify :
  *   - un modèle = un produit Shopify ; chaque variante de /content = une variante
  *     avec les options « Mécanisme », « Manche », « Lame » (ou « Format » pour la table) ;
- *   - Prestige = collection filtrée par l'étiquette « prestige » ;
  *   - gravure et ciselage = attributs de ligne (propriétés de ligne), prix portés par les
  *     produits « Gravure personnalisée sur lame » (12 €) et « Ciselage » (4 €) ;
  *   - pastilles = métachamp de valeur d'option ; récit et caractéristiques = métachamps produit.

@@ -11,7 +11,7 @@ export const lePhasme = define({
   shortLine: 'Inspiré du coupe-chou, il s’ouvre et se ferme d’une main.',
   legacyCategoryId: '50',
   engraving: true,
-  upsells: KNIFE_UPSELLS.filter((u) => u !== 'ciselage'),
+  upsells: KNIFE_UPSELLS,
   variants: [
     ...site(150, { manche: 'tout-inox' }),
     ...site(94, { manche: 'olivier' }),

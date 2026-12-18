@@ -7,13 +7,14 @@ import { HouseStrip } from '@/components/editorial/HouseStrip';
 import { commerce, type Product } from '@/lib/commerce';
 import { formatPriceShort } from '@/lib/format';
 import { site } from '@/lib/site';
+import { Link } from '@/i18n/navigation';
 
-const CATEGORY: Record<string, { label: string; href: string }> = {
-  poche: { label: 'Couteaux de poche', href: '/couteaux/poche' },
-  table: { label: 'Art de la table', href: '/couteaux/table' },
-  cuisine: { label: 'Cuisine', href: '/couteaux/cuisine' },
-  fixes: { label: 'Lames fixes', href: '/couteaux/fixes' },
-  accessoires: { label: 'Accessoires', href: '/couteaux/accessoires' },
+const CATEGORY: Record<string, { label: string; href: string; back: string }> = {
+  poche: { label: 'Pliants', href: '/couteaux/poche', back: 'Tous les pliants' },
+  table: { label: 'Tables', href: '/couteaux/table', back: 'Tous les couteaux de table' },
+  cuisine: { label: 'Cuisines', href: '/couteaux/cuisine', back: 'Tous les couteaux de cuisine' },
+  fixes: { label: 'Fixes', href: '/couteaux/fixes', back: 'Toutes les lames fixes' },
+  accessoires: { label: 'Accessoires', href: '/couteaux/accessoires', back: 'Tous les accessoires' },
 };
 
 export function productMetadata(product: Product): Metadata {
@@ -40,7 +41,7 @@ export async function ProductPage({ product, locale }: { product: Product; local
       const max = Math.max(...p.variants.map((v) => v.price));
       return { name: p.name, href: `/produit/${p.handle}`, price: min === max ? formatPriceShort(min) : `dès ${formatPriceShort(min)}` };
     });
-  if (product.category !== 'accessoires') upsells.push({ name: 'Conseils et entretien', href: '/conseils-entretien', price: 'Lire' });
+  if (product.category !== 'accessoires') upsells.push({ name: 'Aciers & entretien', href: '/guide-des-aciers', price: 'Lire' });
 
   const related = listings.filter((l) => l.productHandle !== product.handle && l.category === product.category && !l.id.endsWith('cran-plat')).slice(0, 3);
   const fallback = related.length < 3 ? listings.filter((l) => l.category === 'poche' && l.productHandle !== product.handle && !related.includes(l)).slice(0, 3 - related.length) : [];
@@ -68,16 +69,14 @@ export async function ProductPage({ product, locale }: { product: Product; local
 
   return (
     <>
-      <Breadcrumb items={[{ label: cat.label, href: cat.href }, { label: product.name }]} />
-      <Configurator
-        product={product}
-        upsells={upsells}
-        atelier={{
-          src: '/images/atelier/atelier-2.jpg',
-          alt: 'Les mains d’un coutelier au travail dans l’atelier de Foix',
-          caption: 'À l’atelier : le façonnage d’un manche au backstand.',
-        }}
-      />
+      <Breadcrumb items={product.handle === 'bon-cadeau' ? [{ label: 'Idées cadeaux', href: '/idees-cadeaux' }, { label: product.name }] : [{ label: cat.label, href: cat.href }, { label: product.name }]} />
+      <div className="wrap -mt-1">
+        <Link href={product.handle === 'bon-cadeau' ? '/idees-cadeaux' : cat.href} className="label-sm inline-flex min-h-11 items-center gap-2 text-mute hover:text-fg">
+          <span aria-hidden="true">←</span>
+          <span className="lu">{product.handle === 'bon-cadeau' ? 'Toutes les idées cadeaux' : cat.back}</span>
+        </Link>
+      </div>
+      <Configurator product={product} upsells={upsells} />
       {product.category !== 'accessoires' ? <HouseStrip /> : null}
       <section className="wrap section">
         <h2 className="label border-b border-rule-strong pb-5">{product.category === 'accessoires' ? 'À voir aussi' : t('sameWorkshop')}</h2>

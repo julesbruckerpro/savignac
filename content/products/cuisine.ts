@@ -37,7 +37,7 @@ export const gratOffice = define({
 
 export const gratCuisine = define({
   handle: 'grat-cuisine',
-  name: 'Grat cuisine',
+  name: 'Le Chef',
   template: 'produit',
   category: 'cuisine',
   subcategory: 'chef',
@@ -62,7 +62,7 @@ export const gratCuisine = define({
   ],
   specs: [{ label: 'Dessin', value: 'Lame en feuille de sauge, extrémité du manche en moine capucin' }, CARE],
   seo: {
-    title: 'Grat cuisine, couteau de chef fabriqué à Foix',
+    title: 'Le Chef, couteau de cuisine fabriqué à Foix',
     description: 'Le couteau de chef de la Maison : lame en feuille de sauge, manche en bois d’Ariège ou en Corian. Dès 141 €.',
   },
 });
