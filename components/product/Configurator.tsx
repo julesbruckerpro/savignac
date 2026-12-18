@@ -37,7 +37,7 @@ function UrlSync({ onParams }: { onParams: (sel: Selection) => void }) {
   return null;
 }
 
-export function Configurator({ product, upsells, atelier }: { product: Product; upsells: UpsellLine[]; atelier: { src: string; alt: string; caption: string } }) {
+export function Configurator({ product, upsells }: { product: Product; upsells: UpsellLine[] }) {
   const t = useTranslations('config');
   const tc = useTranslations('common');
   const add = useCart((s) => s.add);
@@ -50,6 +50,7 @@ export function Configurator({ product, upsells, atelier }: { product: Product; 
   const [engravingError, setEngravingError] = useState(false);
   const [engraveStyle, setEngraveStyle] = useState(ENGRAVE_STYLES[0]);
   const [chisel, setChisel] = useState(false);
+  const [caseId, setCaseId] = useState<string | null>(null);
   const [sticky, setSticky] = useState(false);
   const buyRef = useRef<HTMLButtonElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
@@ -113,7 +114,9 @@ export function Configurator({ product, upsells, atelier }: { product: Product; 
 
   const engravingOn = !!product.engraving?.enabled && engrave;
   const chiselOn = !!product.chiseling?.enabled && chisel;
-  const total = variant.price + (engravingOn ? product.engraving!.priceCents : 0) + (chiselOn ? product.chiseling!.priceCents : 0);
+  const cases = variant.cases && variant.cases.length > 1 ? variant.cases : undefined;
+  const chosenCase = cases ? (cases.find((c) => c.id === caseId) ?? cases[0]) : undefined;
+  const total = variant.price + (engravingOn ? product.engraving!.priceCents : 0) + (chiselOn ? product.chiseling!.priceCents : 0) + (chosenCase?.price ?? 0);
   const finish = finishLabel(product, variant);
   const mechanism = selection.mecanisme ?? product.mechanisms[0];
   const displayName = product.listings.find((l) => l.preset?.mecanisme && l.preset.mecanisme === selection.mecanisme)?.name ?? product.name;
@@ -132,6 +135,7 @@ export function Configurator({ product, upsells, atelier }: { product: Product; 
       attributes['Style de gravure'] = engraveStyle.label;
     }
     if (chiselOn) attributes.Ciselage = 'Oui';
+    if (chosenCase && chosenCase.price > 0) attributes['Étui'] = chosenCase.label;
     trackItem('add_to_cart', { ...item(variant, total), quantity: 1 }, { engraving: engravingOn, chiseling: chiselOn });
     add({
       sku: variant.sku,
@@ -154,9 +158,8 @@ export function Configurator({ product, upsells, atelier }: { product: Product; 
     const honest = img.exact === false && img.shows ? `Visuel : ${img.shows}. Photo de cette finition à venir.` : `Visuel : ${lower}.`;
     if (img.troisQuarts) out.push({ id: 'troisQuarts', src: img.troisQuarts, alt: `${base}, vue de trois-quarts`, caption: honest, cutout: true });
     if (img.ferme) out.push({ id: 'ferme', src: img.ferme, alt: `${base}, couteau fermé`, caption: `Couteau fermé. ${honest}`, cutout: true });
-    if (isModel) out.push({ id: 'atelier', src: atelier.src, alt: atelier.alt, caption: atelier.caption, cutout: false });
     return out;
-  }, [variant, displayName, finish, atelier, isModel]);
+  }, [variant, displayName, finish]);
 
   const story = product.stories.find((s) => !s.when?.mecanisme || s.when.mecanisme === mechanism) ?? product.stories[0];
   const specs = product.specs.filter((s) => !s.when?.mecanisme || s.when.mecanisme === mechanism);
@@ -264,13 +267,33 @@ export function Configurator({ product, upsells, atelier }: { product: Product; 
             <div className="mt-6">
               <PriceBox cents={total} label={tc('priceTtc')} />
             </div>
-            <p className="label-sm mt-3 flex items-center gap-2 text-soft" data-testid="disponibilite" aria-live="polite">
-              <span aria-hidden="true" className={`inline-block h-[7px] w-[7px] !rounded-full ${availability(product, variant).kind === 'stock' ? 'bg-fg' : 'border border-fg'}`} />
-              {availability(product, variant).label}
-            </p>
+            {availability(product, variant) ? (
+              <p className="label-sm mt-3 flex items-center gap-2 text-soft" data-testid="disponibilite" aria-live="polite">
+                <span aria-hidden="true" className={`inline-block h-[7px] w-[7px] !rounded-full ${availability(product, variant)!.kind === 'stock' ? 'bg-fg' : 'border border-fg'}`} />
+                {availability(product, variant)!.label}
+              </p>
+            ) : null}
             {flags.currencySwitch ? <p className="caption mt-2">{tc('chfNote')}</p> : null}
 
             {ORDER.map((id) => optionGroup(id))}
+
+            {cases ? (
+              <fieldset className="mt-8 min-w-0">
+                <legend className="label mb-3 flex w-full items-baseline gap-2">
+                  <span>Étui</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-serif text-[15px] font-normal normal-case italic tracking-normal text-soft">{chosenCase?.label}</span>
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {cases.map((c) => (
+                    <button key={c.id} type="button" className="pill" aria-pressed={chosenCase?.id === c.id} onClick={() => setCaseId(c.id)}>
+                      {c.label.replace(/, (petit|grand) modèle/, '')}
+                      <span className="ml-2 text-[12px] opacity-70">{c.price ? `+ ${formatPriceShort(c.price)}` : 'inclus'}</span>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            ) : null}
 
             {product.engraving?.enabled ? (
               <fieldset className="mt-8 min-w-0 border-t border-rule pt-6">
@@ -414,7 +437,7 @@ export function Configurator({ product, upsells, atelier }: { product: Product; 
                 </div>
               ))}
             </dl>
-            <Link href="/conseils-entretien" className="label mt-5 inline-flex min-h-11 items-center">
+            <Link href="/guide-des-aciers#entretien" className="label mt-5 inline-flex min-h-11 items-center">
               <span className="lu is-on">Tous nos conseils d’entretien</span>
             </Link>
           </div>

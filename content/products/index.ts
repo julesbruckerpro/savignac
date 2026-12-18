@@ -1,5 +1,5 @@
 import type { Product } from '@/lib/commerce/types';
-import { ciselage, coupeChoux, etuiHorizontal, etuisCuir, fourreauxEnCuir, gravure, pierrePyrenees, pierreSynthetique, prestationAtelier } from './accessoires';
+import { bonCadeau, etuiHorizontal, etuisCuir, fourreauxEnCuir, pierrePyrenees, pierreSynthetique, prestationAtelier } from './accessoires';
 import { coffretChefOffice, couteauAFromage, gratCuisine, gratOffice } from './cuisine';
 import { leBosc, leCharognard } from './fixes';
 import { lAriegeois } from './l-ariegeois';
@@ -35,8 +35,6 @@ export const products: Product[] = [
   etuisCuir,
   pierrePyrenees,
   pierreSynthetique,
-  gravure,
-  ciselage,
   prestationAtelier,
-  coupeChoux,
+  bonCadeau,
 ];

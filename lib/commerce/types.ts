@@ -35,9 +35,18 @@ export interface Variant {
   madeToOrder?: { delayLabel: string };
   /** Livré avec (déduit de l'option incluse sur le site actuel, ex. fourreau). */
   included?: string[];
+  /** Étuis proposés en option (le premier est inclus), supplément en centimes. Source : site actuel, en attendant le tableau de la Maison. */
+  cases?: CaseOption[];
   /** Identifiant de la fiche sur le site actuel (redirections 301). */
   legacyId?: string;
   tags?: string[]; // 'prestige'…
+}
+
+export interface CaseOption {
+  id: string;
+  label: string;
+  /** Supplément TTC en centimes (0 = inclus). */
+  price: number;
 }
 
 export interface ProductOption {

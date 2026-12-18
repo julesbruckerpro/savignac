@@ -1,7 +1,7 @@
 import { define, site, siteImage } from './_site';
 
 const TABLE_STORY = {
-  label: 'Art de la table',
+  label: 'Tables',
   title: 'Le couteau qui reste sur la nappe.',
   paragraphs: [
     'Inspirés de nos modèles historiques ou des formes de la nature. Lame inox 14C28 qui résiste à l’humidité ; manche de bois, de corne ou de Corian. Tous sont des créations de la Maison.',
@@ -149,7 +149,7 @@ export const leCalla = define({
   legacyCategoryId: '54',
   upsells: TABLE_UPSELLS,
   defaultVariantSku: 'SAV-118-CORIAN-NOIR-COFFRET-6',
-  variants: site(118, { mancheGroup: true, formatGroup: 'Assortiment de table', photoManche: 'corian-noir', lame: false }),
+  variants: site(118, { mancheGroup: true, formatGroup: 'Assortiment de table', photoManche: 'corian-noir', lame: false, prices: { unite: 10300, 'coffret-6': 55600 } }),
   description: [
     'Créé à l’origine pour un restaurant, le Calla s’inspire de la forme du lys dont il tient son nom. La courbe du manche rappelle la fleur et tombe bien en main.',
     'Le manche est en Corian, noir ou blanc : un matériau composite choisi pour sa solidité, qui s’use très peu avec le temps. Lame inox 14C28. À l’unité, en duo ou en coffret de six.',

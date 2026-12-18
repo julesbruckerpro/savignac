@@ -28,13 +28,15 @@ export const leRoques = define({
     ...site(24, { mecanisme: 'friction', manche: 'corne-noire', images: { troisQuarts: `${P}/roques-corne-noire.jpg` } }),
     ...site(25, { mecanisme: 'friction', manche: 'corne-blonde', images: { troisQuarts: `${P}/roques-corne-blonde.jpg` } }),
     ...site(189, { mecanisme: 'friction', manche: 'corne-noire-facettes', images: { troisQuarts: `${P}/roques-facettes.jpg` } }),
-    ...site(214, { mecanisme: 'friction', manche: 'corne-noire-facettes', lame: 'damas' }),
-    ...site(51, { mecanisme: 'friction', mancheGroup: true, lame: 'damas', photoManche: 'corne-noire', tags: ['prestige'] }),
+    // damas : prix validés par la Maison (brief V2)
+    ...site(51, { mecanisme: 'friction', manche: 'bois', lame: 'damas', photoManche: 'corne-noire', price: 30300 }),
+    ...site(51, { mecanisme: 'friction', mancheGroup: true, lame: 'damas', photoManche: 'corne-noire', prices: { 'corne-noire': 32700, 'corne-blonde': 34000 } }),
+    ...site(214, { mecanisme: 'friction', manche: 'corne-noire-facettes', lame: 'damas', price: 34600 }),
     ...site(220, { mecanisme: 'cran-plat', manche: 'fat-carbon-rouge' }),
   ],
   optionNotes: [
     { when: { mecanisme: 'cran-plat' }, note: 'Le Roques à cran plat se monte sur Fat Carbon rouge.' },
-    { when: { lame: 'damas' }, prefer: { manche: 'corne-noire-facettes' }, note: 'Le damas se monte sur corne : nous avons choisi la corne noire à facettes.' },
+    { when: { lame: 'damas' }, prefer: { manche: 'corne-noire-facettes' }, note: 'Le damas se propose en bois ou en corne : nous avons choisi la corne noire à facettes.' },
   ],
   stories: [
     {

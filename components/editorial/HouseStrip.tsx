@@ -15,9 +15,9 @@ const ITEMS = [
   {
     label: 'À l’atelier',
     title: 'Monté à l’atelier de Foix.',
-    text: 'L’atelier historique du 17 et celui de Peysales : on y façonne les manches, on y ajuste et on y monte les couteaux.',
-    href: '/la-maison/les-ateliers',
-    cta: 'L’atelier & la fabrication',
+    text: 'Dans nos ateliers de Foix, on façonne les manches, on ajuste et on monte les couteaux.',
+    href: '/la-maison/la-fabrication',
+    cta: 'La fabrication',
     image: '/images/atelier/atelier-3.jpg',
     alt: 'Une coutelière monte un couteau à l’établi',
   },

@@ -3,10 +3,9 @@ import { commerce } from '@/lib/commerce';
 import { site } from '@/lib/site';
 
 const STATIC = [
-  '', '/couteaux', '/couteaux/poche', '/couteaux/friction', '/couteaux/systeme', '/couteaux/table', '/couteaux/cuisine', '/couteaux/prestige',
+  '', '/couteaux', '/couteaux/poche', '/couteaux/friction', '/couteaux/systeme', '/couteaux/table', '/couteaux/cuisine',
   '/couteaux/fixes', '/couteaux/accessoires', '/idees-cadeaux', '/nouveautes', '/meilleures-ventes', '/la-maison', '/la-maison/histoire',
-  '/la-maison/les-ateliers', '/la-maison/une-production-locale', '/la-maison/notre-gamme', '/la-maison/brevets', '/la-maison/visite-virtuelle',
-  '/presse', '/presse/fabrication-illustree', '/presse/communication', '/presse/catalogue', '/presse/video', '/conseils-entretien',
+  '/la-maison/latelier', '/la-maison/la-fabrication', '/la-maison/notre-gamme', '/presse',
   '/guide-des-aciers', '/friction-ou-systeme', '/revendeurs', '/contact', '/livraison-retours', '/cgv', '/mentions-legales', '/confidentialite',
 ];
 

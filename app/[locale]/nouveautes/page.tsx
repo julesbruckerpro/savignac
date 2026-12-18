@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { PageIntro } from '@/components/editorial/PageIntro';
-import { Commitments } from '@/components/layout/Commitments';
 import { ProductCard, ProductGrid } from '@/components/product/ProductCard';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { curated } from '@/content/collections';
@@ -34,7 +33,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </Link>
         </p>
       </section>
-      <Commitments className="section-bottom" />
     </>
   );
 }

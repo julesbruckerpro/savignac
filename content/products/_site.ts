@@ -1,4 +1,4 @@
-import type { ListingDef, OptionId, Product, ProductOption, Variant, VariantImages } from '@/lib/commerce/types';
+import type { CaseOption, ListingDef, OptionId, Product, ProductOption, Variant, VariantImages } from '@/lib/commerce/types';
 import { FORMAT_LABELS, MATERIALS, MATERIAL_IDS, MECHANISM_LABELS, STEEL_LABELS, STEEL_PHRASE, materialValue } from '../materials';
 import catalogue from './data/site-catalogue.json';
 import manifest from './data/images.json';
@@ -78,7 +78,19 @@ export interface Pick {
   included?: string[];
   /** Photos du pack fourni, prioritaires sur celles du site. */
   images?: VariantImages;
+  /** Prix validés par la Maison, prioritaires sur le relevé du site (centimes), par manche ou par format. */
+  price?: number;
+  prices?: Record<string, number>;
 }
+
+/** Libellé client d'une option d'accessoire du site actuel. */
+function caseLabel(raw: string): string {
+  const size = /petit/i.test(raw) ? ', petit modèle' : /grand/i.test(raw) ? ', grand modèle' : '';
+  if (/synth/i.test(raw)) return 'Fourreau synthétique';
+  if (/etui/i.test(raw)) return `Étui en cuir${size}`;
+  return `Fourreau en cuir${size}`;
+}
+const caseId = (raw: string) => (/synth/i.test(raw) ? 'synthetique' : /etui/i.test(raw) ? 'etui-cuir' : 'fourreau-cuir');
 
 /** Une fiche du site actuel → une ou plusieurs variantes, aux prix exacts de ses déclinaisons. */
 export function site(id: number, pick: Pick = {}): Variant[] {
@@ -105,12 +117,28 @@ export function site(id: number, pick: Pick = {}): Variant[] {
         if (pick.formatGroup && format && p.groups[pick.formatGroup]) wanted[pick.formatGroup] = p.groups[pick.formatGroup].find((v) => (FORMAT[v] ?? v) === format)!;
         const matching = p.combos.filter((c) => Object.entries(wanted).every(([g, v]) => c.attrs[g] === v));
         if (p.combos.length && Object.keys(wanted).length && matching.length === 0) continue; // combinaison inexistante sur le site
-        const price = matching.length && Object.keys(wanted).length ? Math.min(...matching.map((c) => c.price)) : p.price;
+        const sitePrice = matching.length && Object.keys(wanted).length ? Math.min(...matching.map((c) => c.price)) : p.price;
+        const price = pick.prices?.[format ?? ''] ?? pick.prices?.[manche ?? ''] ?? pick.price ?? sitePrice;
         // option d'accessoire incluse : celle de la déclinaison la moins chère
         const pool = matching.length ? matching : p.combos;
         const cheapest = pool.length ? pool.reduce((a, b) => (b.price < a.price ? b : a)) : undefined;
         const acc = cheapest?.attrs['Accessoires'];
-        const included = acc ? [/synth/i.test(acc) ? 'Fourreau synthétique' : /etui/i.test(acc) ? 'Étui en cuir' : 'Fourreau en cuir'] : pick.included;
+        const included = acc ? [caseLabel(acc)] : pick.included;
+        // étuis en option : supplément de chaque accessoire par rapport à la déclinaison incluse
+        let cases: CaseOption[] | undefined;
+        const accValues = p.groups['Accessoires'];
+        if (accValues && cheapest) {
+          const base = cheapest.price;
+          cases = accValues
+            .map((raw) => {
+              const withAcc = pool.filter((c) => c.attrs['Accessoires'] === raw && (c.attrs['Ciselage'] ?? 'Sans Ciselage') === 'Sans Ciselage');
+              let delta = withAcc.length ? Math.min(...withAcc.map((c) => c.price)) - base : 0;
+              // valeur aberrante du site actuel (ex. 2 210 €) : supplément habituel de l'accessoire
+              if (delta > 6000 || delta < 0) delta = /etui/i.test(raw) ? 2200 : 1000;
+              return { id: caseId(raw), label: caseLabel(raw), price: Math.round(delta / 100) * 100 };
+            })
+            .sort((a, b) => a.price - b.price);
+        }
         const options: Partial<Record<OptionId, string>> = {};
         if (pick.mecanisme) options.mecanisme = pick.mecanisme;
         if (format) options.format = format;
@@ -128,6 +156,7 @@ export function site(id: number, pick: Pick = {}): Variant[] {
           available: true,
           madeToOrder: delay ? { delayLabel: delay } : undefined,
           included,
+          cases,
           legacyId: p.id,
           tags: pick.tags,
         });
@@ -149,7 +178,7 @@ export function siteImageIsCutout(id: number): boolean {
 }
 
 const LAME_ORDER = ['14C28', 'XC75', 'RWL34', 'damas'];
-const FORMAT_ORDER = ['unite', 'duo', 'coffret-6', 'pm', 'mm', 'gm', 'petit', 'grand', 'court', 'long'];
+const FORMAT_ORDER = ['unite', 'duo', 'coffret-6', 'pm', 'mm', 'gm', 'petit', 'grand', 'court', 'long', 'bon-50', 'bon-100', 'bon-150', 'bon-200'];
 
 /** Les options affichées sont déduites des variantes : une valeur n'existe que si une variante la porte. */
 export function deriveOptions(variants: Variant[], labels: Partial<Record<OptionId, string>> = {}): ProductOption[] {
@@ -176,7 +205,7 @@ type ModelInput = Omit<Product, 'options' | 'engraving' | 'chiseling' | 'listing
   upsells?: string[];
 };
 
-export const KNIFE_UPSELLS = ['fourreaux-en-cuir', 'pierre-a-aiguiser-des-pyrenees', 'ciselage'];
+export const KNIFE_UPSELLS = ['pierre-a-aiguiser-des-pyrenees', 'pierre-a-aiguiser-synthetique', 'prestation-atelier'];
 
 export function define(input: ModelInput): Product {
   const { optionLabels, engraving, chiseling, listings, ...rest } = input;

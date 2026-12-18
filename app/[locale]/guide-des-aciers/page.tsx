@@ -2,18 +2,25 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { PageIntro } from '@/components/editorial/PageIntro';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
-import { steels } from '@/content/pages/guides';
+import { NextSection } from '@/components/layout/NextSection';
+import { Accordion, AccordionItem } from '@/components/ui/Accordion';
+import { care, steels } from '@/content/pages/guides';
+import { rich } from '@/lib/typo';
 import { Link } from '@/i18n/navigation';
 
-export const metadata: Metadata = { title: 'Guide des aciers', description: 'Inox 14C28, carbone XC75, RWL34, damas : origine, famille et dureté des aciers de la Coutellerie Savignac.' };
+export const metadata: Metadata = {
+  title: 'Aciers & entretien',
+  description: 'Inox 14C28, carbone XC75, N690, RWL34, Damasteel : les aciers de la Coutellerie Savignac ; et comment entretenir la lame, le manche, resserrer et affûter son couteau.',
+  alternates: { canonical: '/guide-des-aciers' },
+};
 
 export default async function SteelsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (
     <>
-      <Breadcrumb items={[{ label: 'Guide des aciers' }]} />
-      <PageIntro title={steels.title} text={[steels.intro, steels.text]} />
+      <Breadcrumb items={[{ label: 'À propos', href: '/la-maison' }, { label: 'Aciers & entretien' }]} />
+      <PageIntro label="Nos couteaux" title={steels.title} text={[steels.intro, steels.text]} />
       <section className="wrap section-bottom">
         <div className="scroll-x" tabIndex={0} role="region" aria-label="Tableau des aciers">
           <table className="w-full min-w-[820px] border-collapse text-left">
@@ -42,15 +49,44 @@ export default async function SteelsPage({ params }: { params: Promise<{ locale:
             </tbody>
           </table>
         </div>
-        <div className="label mt-12 flex flex-wrap gap-x-10 gap-y-2">
-          <Link href="/conseils-entretien" className="inline-flex min-h-11 items-center">
-            <span className="lu is-on">Conseils et entretien</span>
-          </Link>
-          <Link href="/couteaux/poche" className="inline-flex min-h-11 items-center">
-            <span className="lu is-on">Couteaux de poche</span>
-          </Link>
+      </section>
+      <section id="entretien" className="wrap section-bottom scroll-mt-24" aria-labelledby="entretien-titre">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 border-t border-rule-strong pt-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="label text-mute">Entretien</p>
+            <h2 id="entretien-titre" className="title is-46 mt-5">
+              {care.title}
+            </h2>
+            <p className="text mt-6">{care.intro}</p>
+            <aside className="mt-10 border-y border-rule-strong py-8">
+              <p className="label text-mute">À l’atelier</p>
+              <p className="lyric mt-4 !text-[22px] md:!text-[24px]">{care.service}</p>
+              <Link href="/produit/prestation-atelier" className="btn mt-7">
+                <span>Prestation atelier</span>
+              </Link>
+              <p className="label mt-6">
+                <Link href="/couteaux/accessoires#pierres" className="inline-flex min-h-11 items-center">
+                  <span className="lu is-on">Pierres à aiguiser</span>
+                </Link>
+              </p>
+            </aside>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <Accordion>
+              {care.items.map((it, i) => (
+                <AccordionItem key={it.title} title={it.title} defaultOpen={i === 0}>
+                  {it.text.map((p, k) => (
+                    <p key={k} className={`text ${k > 0 ? 'mt-4' : ''}`}>
+                      {rich(p)}
+                    </p>
+                  ))}
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </section>
+      <NextSection current="/guide-des-aciers" />
     </>
   );
 }
