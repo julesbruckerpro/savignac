@@ -11,7 +11,7 @@ export const leCapi = define({
   shortLine: 'La capuche du capucin sur une ligne droite, tout en pans.',
   legacyCategoryId: '72',
   engraving: true,
-  upsells: KNIFE_UPSELLS.filter((u) => u !== 'ciselage'),
+  upsells: KNIFE_UPSELLS,
   variants: [
     ...site(200, { manche: 'tout-inox' }),
     ...site(198, { manche: 'noyer' }),

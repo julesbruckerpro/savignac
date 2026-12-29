@@ -1,116 +1,123 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/ui/Logo';
+import type { NavItem } from '@/lib/nav';
 import { site } from '@/lib/site';
 import { CookieSettingsLink } from './Analytics';
 import { LocaleSwitcher } from './LocaleSwitcher';
 
-export async function Footer() {
+/**
+ * Une seule barre en bas de page (brief V2) : la réassurance, les mêmes rubriques que le menu du haut,
+ * puis une ligne discrète (livraison et retours, mentions légales, CGV, confidentialité, adresse, téléphone).
+ */
+export async function Footer({ nav }: { nav: NavItem[] }) {
   const t = await getTranslations('footer');
-  const tn = await getTranslations('nav');
-  const columns: { title: string; links: { label: string; href: string }[] }[] = [
-    {
-      title: t('shop'),
-      links: [
-        { label: tn('poche'), href: '/couteaux/poche' },
-        { label: tn('tableCuisine'), href: '/couteaux/table-cuisine' },
-        { label: tn('fixes'), href: '/couteaux/fixes' },
-        { label: tn('prestige'), href: '/couteaux/prestige' },
-        { label: tn('accessoires'), href: '/couteaux/accessoires' },
-        { label: tn('cadeaux'), href: '/idees-cadeaux' },
-      ],
-    },
-    {
-      title: t('help'),
-      links: [
-        { label: t('contact'), href: '/contact' },
-        { label: t('shipping'), href: '/livraison-retours' },
-        { label: t('care'), href: '/conseils-entretien' },
-        { label: t('steels'), href: '/guide-des-aciers' },
-        { label: t('mechanisms'), href: '/friction-ou-systeme' },
-        { label: t('account'), href: '/compte' },
-      ],
-    },
-    {
-      title: t('house'),
-      links: [
-        { label: 'Histoire & archives', href: '/la-maison/histoire' },
-        { label: 'L’atelier & la fabrication', href: '/la-maison/les-ateliers' },
-        { label: t('local'), href: '/la-maison/une-production-locale' },
-        { label: 'Ils nous font confiance', href: '/la-maison/ils-nous-font-confiance' },
-        { label: t('press'), href: '/presse' },
-        { label: t('dealers'), href: '/revendeurs' },
-        { label: t('tour'), href: '/la-maison/visite-virtuelle' },
-      ],
-    },
-    {
-      title: t('info'),
-      links: [
-        { label: t('cgv'), href: '/cgv' },
-        { label: t('legal'), href: '/mentions-legales' },
-        { label: t('privacy'), href: '/confidentialite' },
-      ],
-    },
-  ];
+  const tc = await getTranslations('commitments');
+  const reassurance = [tc('local'), tc('delivery'), tc('french'), tc('payment')];
+  const shop = nav.filter((n) => n.side !== 'house');
+  const house = nav.find((n) => n.side === 'house');
+
   return (
-    <footer className="bg-bg text-fg">
+    <footer className="theme-light border-t border-rule-strong bg-bg text-fg">
       <div className="wrap">
-        <div className="grid gap-x-8 gap-y-12 border-t border-rule-strong pb-14 pt-14 md:grid-cols-12 md:pt-20">
-          <div className="md:col-span-4">
-            <Link href="/" aria-label="Savignac" className="block w-[240px]">
+        <ul className="label grid grid-cols-2 gap-y-3 border-b border-rule py-7 text-center md:grid-cols-4" aria-label={tc('title')}>
+          {reassurance.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 py-14 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <Link href="/" aria-label="Savignac" className="block w-[210px] text-center">
               <Logo />
+              <span className="brand-sub mt-[8px] block text-[11px]">Coutellerie</span>
             </Link>
-            <p className="label mt-8 text-mute">{t('shopLabel')}</p>
-            <address className="mt-3 text-[16px] not-italic leading-relaxed text-soft">
-              {site.address.street}
+            <p className="mt-6 text-[15px] leading-relaxed text-soft">
+              Fabriqués à Foix, en Ariège,
               <br />
-              {site.address.postalCode} {site.address.city}
-              <br />
-              <a href={`tel:${site.phoneIntl}`} className="lu mt-2">
-                {site.phone}
-              </a>
-              <br />
-              <a href={`mailto:${site.email}`} className="lu">
-                {site.email}
-              </a>
-            </address>
+              depuis le XVIII<sup>e</sup> siècle.
+            </p>
           </div>
-          <nav aria-label={t('info')} className="grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-8 md:grid-cols-4">
-            {columns.map((col) => (
-              <div key={col.title}>
-                <p className="label mb-4">{col.title}</p>
-                <ul>
-                  {col.links.map((l) => (
+          <nav aria-label={t('menu')} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-9 lg:grid-cols-6">
+            {shop.map((item) => (
+              <div key={item.id}>
+                <Link href={item.href} className="label inline-flex min-h-9 items-center">
+                  <span className="lu">{item.label}</span>
+                </Link>
+                {item.columns ? (
+                  <ul className="mt-2">
+                    {item.columns
+                      .flatMap((c) => c.links)
+                      .filter((l) => !l.href.startsWith('/idees-cadeaux'))
+                      .slice(0, 6)
+                      .map((l) => (
+                        <li key={l.href + l.label}>
+                          <Link href={l.href} className="inline-flex min-h-8 items-center text-[14px] leading-snug text-soft">
+                            <span className="lu">{l.label}</span>
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                ) : null}
+              </div>
+            ))}
+            {house ? (
+              <div className="sm:col-span-3 lg:col-span-1 lg:border-l lg:border-rule lg:pl-6">
+                <Link href={house.href} className="label inline-flex min-h-9 items-center">
+                  <span className="lu">{house.label}</span>
+                </Link>
+                <ul className="mt-2 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-1">
+                  {house.columns?.flatMap((c) => c.links).map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="inline-flex min-h-9 items-center text-[15px] leading-snug text-soft">
+                      <Link href={l.href} className="inline-flex min-h-8 items-center text-[14px] leading-snug text-soft">
                         <span className="lu">{l.label}</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
+            ) : null}
           </nav>
         </div>
-        <div className="flex flex-col gap-5 border-t border-rule py-7 md:flex-row md:items-center md:justify-between">
-          <p className="label-sm text-mute">{t('rights')}</p>
-          <ul className="label-sm flex flex-wrap items-center gap-x-6 gap-y-2" aria-label={t('follow')}>
-            {(['instagram', 'facebook', 'pinterest'] as const).map((n) => (
+
+        <div className="label-sm flex flex-col gap-4 border-t border-rule py-6 text-mute lg:flex-row lg:items-center lg:justify-between">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {[
+              [t('shipping'), '/livraison-retours'],
+              [t('legal'), '/mentions-legales'],
+              [t('cgvShort'), '/cgv'],
+              [t('privacy'), '/confidentialite'],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="inline-flex min-h-9 items-center">
+                  <span className="lu">{label}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <CookieSettingsLink />
+            </li>
+          </ul>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <li>
+              {site.address.street}, {site.address.postalCode} {site.address.city}
+            </li>
+            <li>
+              <a href={`tel:${site.phoneIntl}`} className="inline-flex min-h-9 items-center">
+                <span className="lu">{site.phone}</span>
+              </a>
+            </li>
+            {(['instagram', 'facebook'] as const).map((n) => (
               <li key={n}>
                 <a href={site.social[n]} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center">
                   <span className="lu">{n}</span>
                 </a>
               </li>
             ))}
-            <li>
-              <CookieSettingsLink />
-            </li>
-            <li>
-              <a href={site.sisterSite} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center normal-case tracking-[0.12em]">
-                <span className="lu">{t('combs')}</span>
-              </a>
-            </li>
           </ul>
+        </div>
+        <div className="label-sm flex flex-wrap items-center justify-between gap-4 pb-8 text-mute">
+          <p>{t('rights')}</p>
           <LocaleSwitcher />
         </div>
       </div>

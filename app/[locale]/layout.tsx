@@ -37,21 +37,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const PAGES: [string, string, string][] = [
-  ['Histoire & archives', '/la-maison/histoire', 'histoire familles roques grat savignac montariol archives'],
-  ['L’atelier & la fabrication', '/la-maison/les-ateliers', 'atelier fabrication etapes boutique peysales le 15 le 17'],
-  ['Ils nous font confiance', '/la-maison/ils-nous-font-confiance', 'presse restaurants chefs temoignages confiance'],
-  ['Table & cuisine', '/couteaux/table-cuisine', 'table cuisine office chef fromage coffret'],
-  ['Une production locale', '/la-maison/une-production-locale', 'partenaires bois corne aciers fabrication'],
-  ['Notre gamme', '/la-maison/notre-gamme', 'modeles gamme'],
-  ['Les brevets', '/la-maison/brevets', 'marques dessins deposes'],
-  ['Visite virtuelle', '/la-maison/visite-virtuelle', 'visite boutique atelier'],
+  ['Pliants', '/couteaux/poche', 'pliant poche pliants friction systeme'],
+  ['Tables', '/couteaux/table', 'table coffret duo'],
+  ['Cuisines', '/couteaux/cuisine', 'cuisine chef office fromage'],
+  ['Fixes', '/couteaux/fixes', 'fixe lame fixe chasse bushcraft'],
+  ['Accessoires', '/couteaux/accessoires', 'etui fourreau cuir pierre aiguiser'],
+  ['Bon cadeau', '/produit/bon-cadeau', 'bon cadeau carte offrir'],
+  ['Notre histoire', '/la-maison/histoire', 'histoire familles roques grat savignac montariol archives'],
+  ['L’atelier', '/la-maison/latelier', 'atelier boutique peysales le 15 le 17'],
+  ['La fabrication', '/la-maison/la-fabrication', 'fabrication etapes gestes production locale partenaires bois corne'],
+  ['Gamme & brevets', '/la-maison/notre-gamme', 'modeles gamme marques dessins deposes brevets'],
+  ['Friction ou système', '/friction-ou-systeme', 'friction systeme cran plat deux clous mecanisme plan'],
+  ['Aciers & entretien', '/guide-des-aciers', 'acier inox carbone damas 14c28 xc75 rwl34 n690 entretien affuter affutage pierre huile resserrer'],
   ['Nos revendeurs', '/revendeurs', 'revendeurs carte magasins toulouse paris bordeaux points de vente'],
-  ['Conseils et entretien', '/conseils-entretien', 'entretien affuter affutage pierre huile resserrer'],
-  ['Guide des aciers', '/guide-des-aciers', 'acier inox carbone damas 14c28 xc75 rwl34'],
-  ['Friction ou système', '/friction-ou-systeme', 'friction systeme cran plat deux clous mecanisme'],
+  ['Presse', '/presse', 'presse articles depeche film video visite virtuelle catalogue'],
   ['Idées cadeaux', '/idees-cadeaux', 'cadeau offrir budget'],
   ['Livraison et retours', '/livraison-retours', 'livraison retours colissimo frais de port delais'],
-  ['Presse', '/presse', 'presse articles depeche'],
   ['Contact', '/contact', 'contact telephone adresse courriel sur mesure'],
 ];
 
@@ -103,7 +104,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <main id="contenu" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <Footer />
+          <Footer nav={nav} />
           <SmoothScroll />
           <RevealObserver />
           <Analytics />

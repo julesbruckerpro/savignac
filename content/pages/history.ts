@@ -79,9 +79,9 @@ export const history = typoDeep({
       date: '2007',
       title: 'Olivier Montariol reprend la coutellerie.',
       text: 'Il développe la gamme : L’Ariégeois de table en 2010, Le Roques au début de 2011, lancé en série en 2013. En 2012, il réinterprète Le Grat.',
-      image: '/images/atelier/production-olivier-phasmes.jpg',
-      alt: 'Olivier Montariol à l’atelier',
-      caption: 'Olivier Montariol, à l’atelier.',
+      image: '/images/atelier/olivier-montariol-scie.jpg',
+      alt: 'Olivier Montariol découpe un bois de cerf à la scie à ruban',
+      caption: 'Olivier Montariol débite un bois de cerf, à l’atelier.',
     },
     {
       date: '2012',

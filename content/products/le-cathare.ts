@@ -29,8 +29,8 @@ export const leCathare = define({
         'Alain Montariol l’a imaginé d’après un capucin traditionnel fabriqué par les maîtres couteliers de Thiers, commercialisé sous la marque 31 Besset et très répandu dans les Pyrénées ariégeoises. Olivier Montariol en a modernisé le dessin au début des années 2010, pour distinguer ce couteau rustique fabriqué en terres cathares.',
         'Lame en feuille de sauge, manche plus droit et plus rond que celui de L’Ariégeois, lacet de cuir pour le tirer de son fourreau : un pliant robuste et simple, confortable en prise franche. C’est le plus grand modèle de la collection.',
       ],
-      image: '/images/paysage/montagne-nb.jpg',
-      imageAlt: 'Les montagnes ariégeoises',
+      image: '/images/atelier/production-olivier-phasmes.jpg',
+      imageAlt: 'Olivier Montariol à l’atelier, qui a modernisé le dessin du Cathare',
     },
   ],
   specs: [

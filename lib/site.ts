@@ -8,9 +8,7 @@ export const site = {
   social: {
     instagram: 'https://www.instagram.com/coutellerie_savignac/',
     facebook: 'https://www.facebook.com/savignaccoutellerie',
-    pinterest: 'https://fr.pinterest.com/Savignac09/',
   },
-  sisterSite: 'https://www.peigne-savignac.com',
   mapsLink: 'https://www.google.com/maps/search/?api=1&query=Coutellerie+Savignac+15+rue+des+Marchands+09000+Foix',
   freeShippingFromCents: 10000,
   shippingCents: 900,

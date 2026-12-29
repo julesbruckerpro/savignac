@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { setRequestLocale } from 'next-intl/server';
 import { HistoryBlack } from '@/components/editorial/HistoryBlack';
 import { PageIntro } from '@/components/editorial/PageIntro';
+import { NextSection } from '@/components/layout/NextSection';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Heart } from '@/components/ui/Heart';
 import { history } from '@/content/pages/history';
@@ -16,7 +17,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   return (
     <>
-      <Breadcrumb items={[{ label: 'La Maison', href: '/la-maison' }, { label: 'Histoire & archives' }]} />
+      <Breadcrumb items={[{ label: 'À propos', href: '/la-maison' }, { label: 'Notre histoire' }]} />
       <PageIntro label="Histoire & archives" title={history.intro.title} text={history.intro.text} wide />
 
       <HistoryBlack
@@ -99,8 +100,8 @@ export default async function HistoryPage({ params }: { params: Promise<{ locale
         <div className="border-t border-rule-strong pt-16">
           <h2 className="title is-46 mx-auto max-w-[18ch]">Le savoir-faire continue à l’établi.</h2>
           <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
-            <Link href="/la-maison/les-ateliers" className="btn">
-              <span>Voir les ateliers</span>
+            <Link href="/la-maison/latelier" className="btn">
+              <span>Voir l’atelier</span>
             </Link>
             <Link href="/couteaux" className="btn btn-outline">
               <span>Choisir son couteau</span>
@@ -108,6 +109,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </section>
+      <NextSection current="/la-maison/histoire" />
     </>
   );
 }

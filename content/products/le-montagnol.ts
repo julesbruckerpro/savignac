@@ -15,11 +15,11 @@ export const leMontagnol = define({
   shortLine: 'Le pliant des paysans et bergers ariégeois, en bois local.',
   legacyCategoryId: '65',
   engraving: true,
-  upsells: KNIFE_UPSELLS.filter((u) => u !== 'ciselage'),
+  upsells: KNIFE_UPSELLS,
   variants: [
-    ...site(136, { manche: 'chene', lames: ['14C28'] }),
-    ...site(213, { manche: 'noyer', lames: ['14C28'], images: { troisQuarts: '/images/produits/montagnol-noyer.jpg' } }),
-    ...site(197, { manche: 'olivier', lames: ['14C28'] }),
+    ...site(136, { manche: 'chene', lames: ['14C28'], price: 4700 }),
+    ...site(213, { manche: 'noyer', lames: ['14C28'], price: 4700, images: { troisQuarts: '/images/produits/montagnol-noyer.jpg' } }),
+    ...site(197, { manche: 'olivier', lames: ['14C28'], price: 4700 }),
   ],
   stories: [
     {

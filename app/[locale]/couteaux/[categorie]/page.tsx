@@ -5,7 +5,7 @@ import { commerce } from '@/lib/commerce';
 import { CollectionPage } from '@/lib/collection-page';
 
 type Params = Promise<{ locale: string; categorie: string }>;
-const HANDLES = ['poche', 'friction', 'systeme', 'table-cuisine', 'table', 'cuisine', 'fixes', 'accessoires'];
+const HANDLES = ['poche', 'friction', 'systeme', 'table', 'cuisine', 'fixes', 'accessoires'];
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -26,9 +26,7 @@ export default async function Page({ params }: { params: Params }) {
   if (!data) notFound();
   const parent =
     categorie === 'friction' || categorie === 'systeme'
-      ? [{ label: 'Couteaux de poche', href: '/couteaux/poche' }]
-      : categorie === 'table' || categorie === 'cuisine'
-        ? [{ label: 'Table & cuisine', href: '/couteaux/table-cuisine' }]
-        : [];
+      ? [{ label: 'Pliants', href: '/couteaux/poche' }]
+      : [];
   return <CollectionPage handle={categorie} locale={locale} crumbs={[...parent, { label: data.collection.title }]} />;
 }

@@ -8,7 +8,8 @@
     "shipping": "Livraison offerte dès 100 € en France",
     "secure": "Paiement 100 % sécurisé",
     "language": "Langue",
-    "band": "Livraison offerte dès 100 € d’achat"
+    "band": "Livraison offerte dès 100 € d’achat",
+    "bandHome": "Livraison offerte dès 100 € d’achat · Expédition dès 48 h"
   },
   "masthead": {
     "place": "Foix · Ariège",
@@ -19,14 +20,13 @@
   "nav": {
     "main": "Navigation principale",
     "roques": "Le Roques",
-    "poche": "Couteaux de poche",
-    "table": "Art de la table",
-    "cuisine": "Cuisine",
-    "fixes": "Lames fixes",
-    "prestige": "Prestige",
+    "poche": "Pliants",
+    "table": "Tables",
+    "cuisine": "Cuisines",
+    "fixes": "Fixes",
     "accessoires": "Accessoires",
     "cadeaux": "Idées cadeaux",
-    "maison": "La Maison",
+    "maison": "À propos",
     "search": "Recherche",
     "account": "Compte",
     "cart": "Panier",
@@ -45,7 +45,9 @@
     "pliants": "Pliants",
     "tableShort": "Table",
     "prestiges": "Prestiges",
-    "about": "À propos de Savignac"
+    "about": "À propos",
+    "tables": "Tables",
+    "cuisines": "Cuisines"
   },
   "search": {
     "title": "Rechercher",
@@ -109,7 +111,9 @@
     "combs": "Les peignes en corne : peigne-savignac.com",
     "rights": "© Coutellerie Savignac",
     "shopLabel": "La boutique « Le 15 »",
-    "follow": "Nous suivre"
+    "follow": "Nous suivre",
+    "menu": "Plan du site",
+    "cgvShort": "CGV"
   },
   "cart": {
     "title": "Votre panier",
@@ -201,7 +205,7 @@
     "choose": {
       "title": "Choisir son couteau",
       "all": "Toute la collection",
-      "table": "Art de la table"
+      "table": "Tables"
     },
     "mechanisms": {
       "title": "Friction ou système",
@@ -237,7 +241,7 @@
       "savignacAlt": "La vitrine de la coutellerie vers 1920",
       "montariolEra": "XXᵉ · XXIᵉ siècle",
       "montariolText": "Marie-Thérèse Savignac et Alain Montariol relancent le capucin sous le nom de L’Ariégeois. Depuis 2007, Olivier Montariol développe la gamme.",
-      "montariolAlt": "Un coutelier à la scie à ruban, dans l’atelier"
+      "montariolAlt": "Olivier Montariol découpe un bois de cerf à la scie à ruban, à l’atelier"
     },
     "visit": {
       "label": "Venir à Foix",
@@ -264,14 +268,14 @@
       "systemeLabel": "À système",
       "systemeTitle": "Couteaux à système",
       "systemeText": "Un ressort retient la lame et l’arrête à 90°. L’Ariégeois cran plat, Le Roques cran plat, Le Capi.",
-      "prestigeLabel": "Pièces d’exception",
-      "prestigeTitle": "Prestige",
-      "prestigeText": "Lames damas, bois de fer d’Arizona, loupes : des pièces montées une à une."
+      "tableLabel": "À table",
+      "tableTitle": "Couteaux de table",
+      "tableText": "L’Ariégeois, Le Grat, Le Roques et Le Calla, à l’unité ou en coffret."
     },
     "craft": {
       "label": "L’atelier & la fabrication",
       "title": "Ce qui se passe à l’établi.",
-      "text": "À l’atelier historique du 17, sur la place au Beurre, et à Peysales, au sud de Foix : on débite les bois, on façonne les manches, on ajuste et on monte. Les pièces de prestige y sont entièrement façonnées.",
+      "text": "À l’atelier de Foix : on découpe les manches dans la pièce de bois, on les façonne, on ajuste et on monte chaque couteau.",
       "cta": "Voir l’atelier"
     },
     "trust": {

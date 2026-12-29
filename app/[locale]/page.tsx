@@ -2,13 +2,10 @@ import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { FamilyCard, HistoryBlack } from '@/components/editorial/HistoryBlack';
 import { Photo } from '@/components/editorial/Photo';
-import { Commitments } from '@/components/layout/Commitments';
 import { ProductCard, ProductGrid } from '@/components/product/ProductCard';
 import { Heart } from '@/components/ui/Heart';
 import { Price } from '@/components/ui/Price';
 import { curated } from '@/content/collections';
-import dealersData from '@/content/dealers.json';
-import { press } from '@/content/pages/guides';
 import { Link } from '@/i18n/navigation';
 import { commerce } from '@/lib/commerce';
 import { formatPriceShort } from '@/lib/format';
@@ -16,8 +13,8 @@ import { rich } from '@/lib/typo';
 
 /**
  * Accueil. Image d'ouverture : public/images/accueil/ouverture.jpg (provisoire, à remplacer par le visuel fourni).
- * Puis les quatre familles (appel, référence, système, prestige), la sélection, l'histoire, l'atelier,
- * la confiance et les points de vente.
+ * Puis les quatre familles (appel, référence, système, tables), la sélection, l'histoire, l'atelier
+ * et les points de vente. La section « confiance » est masquée tant que la liste n'est pas validée (brief V2).
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -30,26 +27,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const cards = await commerce.getListingsById(curated.home, locale);
   const friction = (await commerce.getCollection('friction', locale))!.listings;
   const systeme = (await commerce.getCollection('systeme', locale))!.listings;
-  const pieces = await commerce.getPrestigePieces(locale);
-  const prestigePrices = pieces.flatMap((p) => p.variants.map((v) => v.price));
+  const tables = (await commerce.getCollection('table', locale))!.listings;
   const min = (ls: { fromPrice: number }[]) => Math.min(...ls.map((l) => l.fromPrice));
   const dès = (cents: number) => tc('from', { price: formatPriceShort(cents) });
-  const dealers = (dealersData as { kind: string }[]).filter((d) => d.kind === 'revendeur').length;
-  const restaurants = (dealersData as { kind: string }[]).filter((d) => d.kind === 'partenaire').length;
-  const quotes = press.articles.filter((a) => a.quote).slice(0, 3);
 
   const families = [
     { key: 'montagnol', title: by('le-montagnol').name, href: by('le-montagnol').href, image: by('le-montagnol').image, price: <Price cents={by('le-montagnol').fromPrice} />, alt: by('le-montagnol').imageAlt },
     { key: 'ariegeois', title: by('l-ariegeois').name, href: by('l-ariegeois').href, image: by('l-ariegeois').image, price: <Price cents={by('l-ariegeois').fromPrice} from />, alt: by('l-ariegeois').imageAlt },
     { key: 'systeme', title: t('families.systemeTitle'), href: '/couteaux/systeme', image: '/images/produits/site/87.jpg', price: <Price cents={min(systeme)} from />, alt: 'L’Ariégeois cran plat, manche en ébène royal' },
-    {
-      key: 'prestige',
-      title: t('families.prestigeTitle'),
-      href: '/couteaux/prestige',
-      image: '/images/produits/site/110.jpg',
-      price: <Price cents={Math.min(...prestigePrices)} to={Math.max(...prestigePrices)} />,
-      alt: 'L’Ariégeois cran plat en bois de fer d’Arizona, lame damas',
-    },
+    { key: 'table', title: t('families.tableTitle'), href: '/couteaux/table', image: tables[0].image, price: <Price cents={min(tables)} from />, alt: tables[0].imageAlt },
   ];
 
   return (
@@ -74,11 +60,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </p>
         </div>
         <div className="ship-band">
-          <p>{tb('band')}</p>
+          <p>{tb('bandHome')}</p>
         </div>
       </section>
 
-      {/* ② Les quatre familles : de 46 € aux pièces de prestige */}
+      {/* ② Les quatre familles : du Montagnol aux couteaux de table */}
       <section className="wrap section-top" aria-labelledby="familles">
         <h2 id="familles" className="title is-46 border-b border-rule-strong pb-6">
           {t('families.title')}
@@ -175,7 +161,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <FamilyCard name="Roques" era={t('history.roquesEra')} text={t('history.roquesText')} image="/images/archives/archive-acte.jpg" alt={t('history.roquesAlt')} index={0} />
             <FamilyCard name="Grat" era={t('history.gratEra')} text={t('history.gratText')} image="/images/archives/archive-ferdinand-grat.jpg" alt={t('history.gratAlt')} index={1} />
             <FamilyCard name="Savignac" era={t('history.savignacEra')} text={t('history.savignacText')} image="/images/archives/archive-vitrine-1920.jpg" alt={t('history.savignacAlt')} index={2} />
-            <FamilyCard name="Montariol" era={t('history.montariolEra')} text={t('history.montariolText')} image="/images/atelier/atelier-1.jpg" alt={t('history.montariolAlt')} index={3} />
+            <FamilyCard name="Montariol" era={t('history.montariolEra')} text={t('history.montariolText')} image="/images/atelier/olivier-montariol-scie.jpg" alt={t('history.montariolAlt')} index={3} />
           </div>
           <p className="mt-14 text-center">
             <Link href="/la-maison/histoire" className="label inline-flex min-h-11 items-center">
@@ -194,13 +180,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {t('craft.title')}
             </h2>
             <p className="text mt-6">{t('craft.text')}</p>
-            <Link href="/la-maison/les-ateliers" className="label mt-8 inline-flex min-h-11 items-center">
+            <Link href="/la-maison/latelier" className="label mt-8 inline-flex min-h-11 items-center">
               <span className="lu is-on">{t('craft.cta')}</span>
             </Link>
           </div>
           <div className="grid grid-cols-3 gap-3 md:gap-6 lg:col-span-7">
             {[
-              ['/images/atelier/production-debit-bois.jpg', 'Le débit des bois', 'Le débit.'],
+              ['/images/atelier/atelier-1.jpg', 'La découpe des manches dans une pièce de bois', 'La découpe.'],
               ['/images/atelier/atelier-2.jpg', 'Le façonnage d’un manche au backstand', 'Le façonnage.'],
               ['/images/atelier/atelier-3.jpg', 'Le montage à l’établi', 'Le montage.'],
             ].map(([src, alt, cap]) => (
@@ -210,40 +196,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* ⑦ Ils nous font confiance */}
-      <section className="wrap section-bottom" aria-labelledby="confiance">
-        <div className="border-t border-rule-strong pt-12">
-          <p className="label text-mute">{t('trust.label')}</p>
-          <h2 id="confiance" className="title is-46 mt-5 max-w-[22ch]">
-            {t('trust.title')}
-          </h2>
-          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">
-            {quotes.map((q) => (
-              <figure key={q.date} className="border-t border-rule pt-6" data-reveal>
-                <blockquote className="text-[20px] italic leading-snug">{q.quote}</blockquote>
-                <figcaption className="label-sm mt-4 text-mute">
-                  {q.media} · {q.date.slice(0, 4)}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <dl className="mt-12 grid grid-cols-1 gap-x-8 gap-y-6 border-y border-rule py-8 sm:grid-cols-2">
-            <div className="flex items-baseline gap-4">
-              <dt className="price text-[40px] leading-none">{dealers}</dt>
-              <dd className="text-s">{t('trust.dealers')}</dd>
-            </div>
-            <div className="flex items-baseline gap-4">
-              <dt className="price text-[40px] leading-none">{restaurants}</dt>
-              <dd className="text-s">{t('trust.restaurants')}</dd>
-            </div>
-          </dl>
-          <p className="mt-8">
-            <Link href="/la-maison/ils-nous-font-confiance" className="label inline-flex min-h-11 items-center">
-              <span className="lu is-on">{t('trust.cta')}</span>
-            </Link>
-          </p>
-        </div>
-      </section>
 
       {/* ⑧ Près de chez vous : revendeurs et boutique de Foix */}
       <section className="wrap section-bottom" aria-labelledby="pres-de-chez-vous">
@@ -266,7 +218,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </button>
             </form>
             <div className="label mt-6 flex flex-wrap gap-x-8 gap-y-2">
-              <Link href="/la-maison/visite-virtuelle" className="inline-flex min-h-11 items-center">
+              <Link href="/presse#visite" className="inline-flex min-h-11 items-center">
                 <span className="lu is-on">{t('visit.tour')}</span>
               </Link>
             </div>
@@ -274,9 +226,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Photo src="/images/boutique/boutique-15-angle.jpg" alt={t('visit.alt')} ratio="3/2" className="lg:col-span-6 lg:col-start-7" sizes="(min-width: 1024px) 620px, 100vw" />
         </div>
       </section>
-
-      {/* ⑨ Engagements */}
-      <Commitments className="section-bottom" />
     </>
   );
 }

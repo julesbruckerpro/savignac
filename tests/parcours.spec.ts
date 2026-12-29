@@ -7,25 +7,26 @@ async function noHorizontalScroll(page: Page) {
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
-test('accueil : promesse de la Maison et quatre familles, de 46 € au prestige', async ({ page }) => {
+test('accueil : promesse de la Maison et quatre familles, du Montagnol aux tables', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Le geste, avant tout/i);
   await expect(page.getByText('Livraison offerte dès 100 € d’achat').first()).toBeVisible();
   const familles = page.locator('section[aria-labelledby="familles"]');
   await expect(familles.getByText('Le Montagnol')).toBeVisible();
-  await expect(familles.getByText(euro('46 €'))).toBeVisible();
+  await expect(familles.getByText(euro('47 €'))).toBeVisible();
   await expect(familles.getByText('Couteaux à système')).toBeVisible();
-  await expect(familles.getByText(euro('de 299 € à 470 €'))).toBeVisible();
+  await expect(familles.getByText('Couteaux de table')).toBeVisible();
+  await expect(page.locator('section[aria-labelledby="confiance"]')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('[À FOURNIR');
   await noHorizontalScroll(page);
 });
 
-test('configurateur → panier → commande démo : Roques facettes, damas, gravure = 317,00 €', async ({ page }) => {
+test('configurateur → panier → commande démo : Roques facettes, damas, gravure = 358,00 €', async ({ page }) => {
   await page.goto('/modele/le-roques');
   await expect(page.getByRole('heading', { level: 1, name: 'Le Roques' })).toBeVisible();
   await page.getByRole('button', { name: /Corne noire à facettes/ }).first().click();
   await page.getByRole('button', { name: /^Damas/ }).click();
-  await expect(page.getByText(euro('305,00 €')).first()).toBeVisible();
+  await expect(page.getByText(euro('346,00 €')).first()).toBeVisible();
   await expect(page).toHaveURL(/manche=corne-noire-facettes/);
   await expect(page).toHaveURL(/lame=damas/);
 
@@ -33,10 +34,10 @@ test('configurateur → panier → commande démo : Roques facettes, damas, grav
   await page.getByRole('button', { name: 'Manuscrit' }).click();
   await page.getByLabel('Texte à graver').fill('Pour Jean');
   await expect(page.getByTestId('apercu-gravure').first()).toHaveText('Pour Jean');
-  await expect(page.getByText(euro('317,00 €')).first()).toBeVisible();
-  await expect(page.getByTestId('disponibilite')).toHaveText('Fabriqué à la commande à Foix');
+  await expect(page.getByText(euro('358,00 €')).first()).toBeVisible();
+  await expect(page.getByTestId('disponibilite')).toHaveText('Expédié sous 48 h');
 
-  await page.getByRole('button', { name: /Ajouter au panier · 317,00/ }).click();
+  await page.getByRole('button', { name: /Ajouter au panier · 358,00/ }).click();
   const drawer = page.getByRole('dialog', { name: 'Ajouté au panier' });
   await expect(drawer).toBeVisible();
   await expect(drawer).toContainText('Pour Jean');
@@ -46,7 +47,7 @@ test('configurateur → panier → commande démo : Roques facettes, damas, grav
   await expect(page.locator('#contenu').getByText(/Gravure\s: «\sPour Jean\s»/)).toBeVisible();
   await expect(page.locator('#contenu').getByText(/Style de gravure\s: Manuscrit/)).toBeVisible();
   await expect(page.getByTestId('livraison')).toHaveText('Offerte');
-  await expect(page.getByTestId('total')).toHaveText(euro('317,00 €'));
+  await expect(page.getByTestId('total')).toHaveText(euro('358,00 €'));
   await noHorizontalScroll(page);
 
   await page.getByRole('button', { name: 'Passer commande' }).click();
@@ -55,37 +56,28 @@ test('configurateur → panier → commande démo : Roques facettes, damas, grav
 
 test('livraison : 9,00 € sous 100 €, offerte au-delà', async ({ page }) => {
   await page.goto('/modele/le-montagnol');
-  await page.getByRole('button', { name: /Ajouter au panier · 46,00/ }).click();
+  await page.getByRole('button', { name: /Ajouter au panier · 47,00/ }).click();
   await page.getByRole('dialog').getByRole('link', { name: 'Voir le panier' }).click();
   await expect(page.getByTestId('livraison')).toHaveText(euro('9,00 €'));
-  await expect(page.locator('#contenu').getByText(euro('Plus que 54,00 € pour la livraison offerte'))).toBeVisible();
+  await expect(page.locator('#contenu').getByText(euro('Plus que 53,00 € pour la livraison offerte'))).toBeVisible();
   await page.locator('#contenu').getByRole('button', { name: 'Ajouter un exemplaire' }).click();
   await page.locator('#contenu').getByRole('button', { name: 'Ajouter un exemplaire' }).click();
   await expect(page.getByTestId('livraison')).toHaveText('Offerte');
-  await expect(page.getByTestId('total')).toHaveText(euro('138,00 €'));
+  await expect(page.getByTestId('total')).toHaveText(euro('141,00 €'));
 });
 
 test('une combinaison impossible bascule sur la première compatible', async ({ page }) => {
   await page.goto('/modele/le-roques?manche=chene');
   await expect(page.getByText(euro('73,00 €')).first()).toBeVisible();
   await page.getByRole('button', { name: /^Damas/ }).click();
-  await expect(page.getByText('Le damas se monte sur corne : nous avons choisi la corne noire à facettes.')).toBeVisible();
-  await expect(page.getByText(euro('305,00 €')).first()).toBeVisible();
+  await expect(page.getByText('Le damas se propose en bois ou en corne : nous avons choisi la corne noire à facettes.')).toBeVisible();
+  await expect(page.getByText(euro('346,00 €')).first()).toBeVisible();
   await page.getByRole('button', { name: 'Cran plat' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Le Roques cran plat');
   // le damas choisi est conservé : il existe aussi sur le cran plat (480 €), l'inox est à 220 €
   await expect(page.getByText(euro('480,00 €')).first()).toBeVisible();
   await page.getByRole('button', { name: /^Inox 14C28/ }).click();
   await expect(page.getByText(euro('220,00 €')).first()).toBeVisible();
-});
-
-test('prestige : page noire, ajout d’une pièce au panier', async ({ page }) => {
-  await page.goto('/couteaux/prestige');
-  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe('rgb(11, 11, 11)');
-  await expect(page.locator('h2[id^="piece-"]')).toHaveCount(9);
-  await page.getByRole('button', { name: 'Ajouter au panier' }).first().click();
-  await expect(page.getByRole('dialog', { name: 'Ajouté au panier' })).toContainText(euro('299,00 €'));
 });
 
 test('revendeurs : trouver Toulouse', async ({ page }) => {
@@ -110,6 +102,9 @@ test('prix exacts du site sur un échantillon de fiches', async ({ page }) => {
     ['/modele/le-capi?manche=tout-inox', '100,00 €'],
     ['/modele/le-phasme?manche=palmier&lame=damas', '430,00 €'],
     ['/modele/l-ariegeois-de-table?format=duo', '186,00 €'],
+    ['/modele/le-roques?manche=corne-blonde&lame=damas', '340,00 €'],
+    ['/produit/le-calla?format=coffret-6', '556,00 €'],
+    ['/modele/le-montagnol', '47,00 €'],
     ['/produit/le-charognard', '199,00 €'],
     ['/produit/coffret-chef-office-grat', '192,00 €'],
   ] as const) {
@@ -118,26 +113,20 @@ test('prix exacts du site sur un échantillon de fiches', async ({ page }) => {
   }
 });
 
-test('navigation : familles de produits séparées des rubriques éditoriales', async ({ page, isMobile }) => {
+test('navigation : Pliants, Tables, Cuisines, Fixes, Idées cadeaux, À propos', async ({ page, isMobile }) => {
   test.skip(!!isMobile, 'menu desktop');
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' }).first();
-  for (const name of ['Pliants', 'Table', 'Cuisine', 'Prestiges', 'À propos de Savignac']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
-  // la presse et les revendeurs vivent sous « À propos de Savignac », pas parmi les couteaux
-  await nav.getByRole('link', { name: 'À propos de Savignac' }).hover();
-  await expect(page.locator('[data-mega]').getByRole('link', { name: 'Nos revendeurs' })).toBeVisible();
+  for (const name of ['Pliants', 'Tables', 'Cuisines', 'Fixes', 'Idées cadeaux', 'À propos']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Prestige', exact: true })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'À propos', exact: true }).hover();
+  await expect(page.locator('[data-mega]').getByRole('link', { name: 'Revendeurs' })).toBeVisible();
 });
 
 test('Ariégeois à friction : expédié sous 48 h, livré avec son fourreau', async ({ page }) => {
   await page.goto('/modele/l-ariegeois?manche=chene');
-  await expect(page.getByTestId('disponibilite')).toHaveText('Généralement expédié sous 48 h');
+  await expect(page.getByTestId('disponibilite')).toHaveText('Expédié sous 48 h');
   await expect(page.getByText('Fourreau synthétique').first()).toBeVisible();
-});
-
-test('ils nous font confiance : presse et restaurants, sans faux avis', async ({ page }) => {
-  await page.goto('/la-maison/ils-nous-font-confiance');
-  await expect(page.getByRole('heading', { name: 'À leur table.' })).toBeVisible();
-  await expect(page.locator('body')).not.toContainText('[À FOURNIR');
 });
 
 test('revendeurs : recherche transmise depuis l’accueil', async ({ page }) => {
@@ -150,4 +139,43 @@ test('curseur : aucun curseur personnalisé', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.cursor')).toHaveCount(0);
   expect(await page.evaluate(() => getComputedStyle(document.body).cursor)).not.toBe('none');
+});
+
+test('pages fusionnées : redirections et rubrique suivante', async ({ page }) => {
+  for (const [from, to] of [
+    ['/couteaux/prestige', '/couteaux/poche'],
+    ['/la-maison/brevets', '/la-maison/notre-gamme#brevets'],
+    ['/conseils-entretien', '/guide-des-aciers#entretien'],
+    ['/la-maison/visite-virtuelle', '/presse#visite'],
+    ['/la-maison/ils-nous-font-confiance', '/revendeurs'],
+  ] as const) {
+    await page.goto(from);
+    await expect(page, from).toHaveURL(new RegExp(to.replace(/[#/]/g, '\\$&') + '$'));
+  }
+  await page.goto('/la-maison/la-fabrication');
+  await expect(page.getByRole('navigation', { name: 'Rubrique suivante' })).toContainText('Gamme & brevets');
+});
+
+test('étui en option sur la fiche, et trouvé par modèle dans les accessoires', async ({ page }) => {
+  await page.goto('/modele/l-ariegeois?manche=chene');
+  const etui = page.getByRole('group', { name: /Étui/ });
+  await expect(etui).toBeVisible();
+  await page.goto('/couteaux/accessoires');
+  await page.getByLabel('Votre couteau').selectOption({ label: 'Le Roques' });
+  await expect(page.locator('#etuis')).toContainText(/petit modèle/);
+});
+
+test('friction ou système : les plans d’Olivier, légendés', async ({ page }) => {
+  await page.goto('/friction-ou-systeme');
+  await expect(page.getByRole('img', { name: /Plan de L’Ariégeois/ })).toBeVisible();
+  await expect(page.getByText('Le clou de butée')).toBeVisible();
+  await expect(page.getByText('Les goupilles')).toBeVisible();
+});
+
+test('pied de page : une seule barre, sans Pinterest ni lien vers les peignes', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+  await expect(footer).toContainText('Mentions légales');
+  await expect(footer).not.toContainText(/pinterest/i);
+  await expect(page.locator('a[href*="peigne"]')).toHaveCount(0);
 });

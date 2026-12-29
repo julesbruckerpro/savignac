@@ -6,15 +6,15 @@ export const collections: Collection[] = [
     handle: 'tous',
     title: 'Toute la collection',
     intro:
-      'Couteaux de poche, de table et de cuisine, lames fixes et pièces de prestige : tout ce que la Maison fabrique à Foix, réuni sur une seule page.',
+      'Pliants, couteaux de table et de cuisine, lames fixes : tout ce que la Maison fabrique à Foix, réuni sur une seule page.',
     seo: { title: 'Tous les couteaux', description: 'Toute la collection de la Coutellerie Savignac : pliants, couteaux de table et de cuisine, lames fixes, fabriqués à Foix.' },
   },
   {
     handle: 'poche',
-    title: 'Couteaux de poche',
+    title: 'Pliants',
     intro:
       'Depuis près de trois siècles, la Maison façonne à Foix des couteaux pliants nés du capucin pyrénéen. Lames en inox 14C28, en RWL34 ou en damas ; manches taillés dans les bois d’Ariège, les bois précieux ou la corne. Légers en poche, ils accompagnent la marche, la cueillette, la table.',
-    seo: { title: 'Couteaux de poche pliants', description: 'Couteaux pliants fabriqués à Foix : L’Ariégeois, Le Roques, Le Cathare, Le Grat, Le Montagnol, Le Phasme, Le Capi. Dès 46 €.' },
+    seo: { title: 'Couteaux pliants', description: 'Couteaux pliants fabriqués à Foix : L’Ariégeois, Le Roques, Le Cathare, Le Grat, Le Montagnol, Le Phasme, Le Capi. Dès 46 €.' },
     editorial: {
       title: 'Du capucin au cran plat.',
       columns: [
@@ -39,7 +39,7 @@ export const collections: Collection[] = [
   },
   {
     handle: 'table',
-    title: 'Art de la table',
+    title: 'Tables',
     intro:
       'Le couteau qui reste sur la nappe. Lames inox 14C28 qui ne craignent pas l’humidité, manches de bois, de corne ou de Corian, formes tirées de nos modèles historiques ou de la nature. À l’unité, en duo ou en coffret.',
     seo: { title: 'Couteaux de table', description: 'Couteaux de table fabriqués à Foix : L’Ariégeois de table, Le Grat de table, Le Roques de table, Le Calla. À l’unité, en duo ou en coffret.' },
@@ -52,22 +52,15 @@ export const collections: Collection[] = [
     },
   },
   {
-    handle: 'table-cuisine',
-    title: 'Table & cuisine',
-    intro:
-      'Pour la nappe et pour le plan de travail. Des couteaux de table tirés de nos modèles historiques, à l’unité, en duo ou en coffret ; des couteaux de cuisine nés du Grat, avec sa petite capuche au bout du manche.',
-    seo: { title: 'Couteaux de table et de cuisine', description: 'Couteaux de table et de cuisine fabriqués à Foix : L’Ariégeois de table, Le Grat de table, Le Calla, couteaux d’office, de chef et à fromage.' },
-  },
-  {
     handle: 'cuisine',
-    title: 'Cuisine',
+    title: 'Cuisines',
     intro:
       'Le Grat passe en cuisine. Lame en feuille de sauge et petite capuche au bout du manche : l’office pour la précision, le chef pour tout le reste, le couteau à fromage pour finir. Aciers carbone XC75, inox 14C28 ou RWL34.',
     seo: { title: 'Couteaux de cuisine', description: 'Couteaux de cuisine fabriqués à Foix : office, chef, fromage et coffret Chef + Office. Dès 68 €.' },
   },
   {
     handle: 'fixes',
-    title: 'Lames fixes',
+    title: 'Fixes',
     intro: 'Pour la chasse, le bivouac, le travail du bois. Une lame fixe, plus large et plus sûre en main, fabriquée dans notre atelier du sud de Foix.',
     seo: { title: 'Couteaux à lame fixe', description: 'Couteaux à lame fixe fabriqués à Foix : Le Charognard et Le Bosc.' },
   },
@@ -75,26 +68,16 @@ export const collections: Collection[] = [
     handle: 'accessoires',
     title: 'Accessoires',
     intro:
-      'Pour porter et entretenir son couteau : fourreaux et étuis de cuir, pierre à aiguiser des Pyrénées. Pour le rendre unique : gravure sur la lame, ciselage du dos. Et l’atelier, pour l’affûtage ou la réparation.',
-    seo: { title: 'Accessoires pour couteaux', description: 'Fourreaux et étuis en cuir, pierres à aiguiser, gravure, ciselage et prestations d’atelier.' },
-  },
-  {
-    handle: 'prestige',
-    title: 'Prestige',
-    intro: 'Lames damas, bois de fer d’Arizona, loupes, ébène royal, corne. Ces couteaux sont façonnés à l’atelier, souvent sur mesure. Chacun est unique par sa matière.',
-    seo: { title: 'Couteaux de prestige', description: 'Pièces de prestige de la Coutellerie Savignac : lames damas, bois de fer d’Arizona, loupes, ébène royal, corne. Façonnées une à une à Foix.' },
-    dark: true,
+      'Pour porter et entretenir son couteau : fourreaux et étuis de cuir, pierres à aiguiser. Et l’atelier, pour l’affûtage ou la réparation. La gravure se choisit directement sur la fiche de chaque couteau.',
+    seo: { title: 'Accessoires pour couteaux', description: 'Fourreaux et étuis en cuir, pierres à aiguiser et prestations d’atelier.' },
   },
 ];
 
 /** Rubriques d'accessoires, dans l'ordre du menu. */
 export const accessoryGroups: { id: string; title: string }[] = [
-  { id: 'fourreaux-etuis', title: 'Fourreaux & étuis' },
+  { id: 'etuis', title: 'Étuis & fourreaux' },
   { id: 'pierres', title: 'Pierres à aiguiser' },
-  { id: 'gravure', title: 'Gravure' },
-  { id: 'ciselage', title: 'Ciselage' },
   { id: 'atelier', title: 'Prestation atelier' },
-  { id: 'rasage', title: 'Rasage' },
 ];
 
 /**

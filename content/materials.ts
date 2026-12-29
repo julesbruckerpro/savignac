@@ -117,5 +117,9 @@ export const FORMAT_LABELS: Record<string, string> = {
   petit: 'Petit',
   grand: 'Grand',
   court: 'Ciselage court',
+  'bon-50': '50 €',
+  'bon-100': '100 €',
+  'bon-150': '150 €',
+  'bon-200': '200 €',
   long: 'Ciselage long',
 };

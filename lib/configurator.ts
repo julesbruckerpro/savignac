@@ -88,13 +88,14 @@ export function sanitizeEngraving(raw: string, max: number): string {
 
 /* ------------------------------------------------------------------ fiche produit : détail technique */
 
-const MADE_TO_ORDER_MECHANISMS = new Set(['cran-plat', 'piemontais']);
-
-/** Délai affiché sans chiffre tant que l'atelier n'a pas confirmé les règles exactes. */
-export function availability(product: Product, v: Variant): { kind: 'stock' | 'commande'; label: string } {
+/**
+ * Délai affiché (brief V2, validé par Olivier) : 48 h pour les pliants à friction,
+ * 1 semaine pour tous les autres modèles. Rien pour les accessoires et le bon cadeau.
+ */
+export function availability(product: Product, v: Variant): { kind: 'stock' | 'commande'; label: string } | null {
+  if (product.category === 'accessoires') return null;
   const mechanism = v.options.mecanisme ?? product.mechanisms[0];
-  const onOrder = v.tags?.includes('prestige') || v.options.lame === 'damas' || MADE_TO_ORDER_MECHANISMS.has(mechanism ?? '') || !!v.madeToOrder;
-  return onOrder ? { kind: 'commande', label: 'Fabriqué à la commande à Foix' } : { kind: 'stock', label: 'Généralement expédié sous 48 h' };
+  return mechanism === 'friction' ? { kind: 'stock', label: 'Expédié sous 48 h' } : { kind: 'commande', label: 'Fabriqué et expédié sous 1 semaine' };
 }
 
 const MECHANISM_TEXT: Record<string, string> = {
@@ -137,12 +138,11 @@ export function detailRows(product: Product, v: Variant, specs: { label: string;
     rows.push({ label: 'Manche', value: label(product, 'manche', manche), note: groupText });
   }
   if (product.category === 'poche') {
-    const atelier = v.tags?.includes('prestige') || v.options.lame === 'damas' ? 'Entièrement façonné à l’atelier de Foix.' : 'Monté à l’atelier de Foix.';
-    rows.push({ label: 'Fabrication', value: atelier });
+    rows.push({ label: 'Fabrication', value: 'Monté à l’atelier de Foix.' });
   }
   // le mécanisme est déjà expliqué plus haut : pas de ligne « Montage » qui le répète
   for (const s of specs) if (!(s.label === 'Montage' && /cran plat/i.test(s.value))) rows.push({ label: s.label, value: s.value });
-  if (v.included?.length) rows.push({ label: 'Livré avec', value: v.included.join(', ') });
+  if (v.included?.length) rows.push({ label: 'Livré avec', value: v.included.join(', '), note: v.cases && v.cases.length > 1 ? 'Fourreau ou étui en cuir proposés en option, plus haut.' : undefined });
   if (product.category !== 'accessoires') {
     const group = mancheOption?.group;
     const care = group === 'corne' ? CARE_TEXT.corne : group === 'bois-locaux' || group === 'bois-precieux' ? CARE_TEXT.bois : CARE_TEXT.autre;

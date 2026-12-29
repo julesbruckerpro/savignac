@@ -6,8 +6,8 @@ export const fourreauxEnCuir = define({
   ...base,
   handle: 'fourreaux-en-cuir',
   name: 'Fourreaux en cuir',
-  subcategory: 'fourreaux-etuis',
-  kicker: 'Fourreaux & étuis',
+  subcategory: 'etuis',
+  kicker: 'Étuis & fourreaux',
   eyebrow: 'Accessoire · cuir de vache',
   shortLine: 'Pour glisser son pliant dans une poche ou un sac sans l’abîmer.',
   optionLabels: { manche: 'Couleur', format: 'Taille' },
@@ -20,8 +20,8 @@ export const etuiHorizontal = define({
   ...base,
   handle: 'etui-en-cuir-port-horizontal',
   name: 'Étui en cuir port horizontal',
-  subcategory: 'fourreaux-etuis',
-  kicker: 'Fourreaux & étuis',
+  subcategory: 'etuis',
+  kicker: 'Étuis & fourreaux',
   eyebrow: 'Accessoire · cuir de vache',
   shortLine: 'À la ceinture, pour Le Phasme et Le Cathare.',
   variants: site(129, { lame: false }),
@@ -33,8 +33,8 @@ export const etuisCuir = define({
   ...base,
   handle: 'etuis-en-cuir-port-horizontal-ou-vertical',
   name: 'Étuis en cuir port horizontal ou vertical',
-  subcategory: 'fourreaux-etuis',
-  kicker: 'Fourreaux & étuis',
+  subcategory: 'etuis',
+  kicker: 'Étuis & fourreaux',
   eyebrow: 'Accessoire · cuir de vache',
   shortLine: 'À la ceinture, à l’horizontale ou à la verticale.',
   optionLabels: { manche: 'Couleur' },
@@ -141,4 +141,34 @@ export const coupeChoux = define({
     'Les manches d’origine ont été remplacés par des chasses en bouleau ou en ronce de noyer. Les lames peuvent garder de légères traces d’oxydation de surface, jamais sur le tranchant.',
   ],
   seo: { title: 'Coupe-chou, rasoir à lame Fontenille', description: 'Coupe-choux à lame Fontenille en acier carbone forgé, chasses en bouleau ou en noyer. 180 €.' },
+});
+
+/**
+ * Bon cadeau. Montants et conditions proposés à titre indicatif : la Maison doit encore fixer
+ * les règles (montants, durée de validité, envoi par e-mail ou imprimable).
+ */
+const CARTE = '/images/produits/bon-cadeau.jpg';
+export const bonCadeau = define({
+  ...base,
+  handle: 'bon-cadeau',
+  name: 'Bon cadeau',
+  subcategory: 'bon-cadeau',
+  kicker: 'Bon cadeau',
+  eyebrow: 'À offrir · utilisable sur tout le site',
+  shortLine: 'Pour ceux qui hésitent encore : le destinataire choisit son couteau.',
+  optionLabels: { format: 'Montant' },
+  defaultVariantSku: 'BON-CADEAU-100',
+  variants: [50, 100, 150, 200].map((euros) => ({
+    sku: `BON-CADEAU-${euros}`,
+    title: `Bon cadeau Savignac ${euros} €`,
+    price: euros * 100,
+    options: { format: `bon-${euros}` },
+    images: { troisQuarts: CARTE, exact: true },
+    available: true,
+  })),
+  description: [
+    'Le bon cadeau Savignac, pour offrir un couteau de Foix sans avoir à choisir à la place de celui qui le recevra : modèle, manche, acier, gravure.',
+    'Il est envoyé par e-mail avec un code à usage unique, valable un an sur tout le site.',
+  ],
+  seo: { title: 'Bon cadeau Coutellerie Savignac', description: 'Offrez un bon cadeau Savignac : le destinataire choisit son couteau fabriqué à Foix. De 50 à 200 €.' },
 });
